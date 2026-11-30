@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 677 456" width="677" height="456">
+  <rect width="677" height="456" fill="#3e4b3a"/>
+
+  <g text-anchor="middle" font-family="Poppins, Arial, sans-serif">
+    <circle cx="140" cy="127" r="81" fill="#5e6d5b" stroke="#eba064" stroke-width="6"/>
+    <text x="140" y="114" fill="#f5f1e8" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="140">Ceylon</tspan><tspan x="140" dy="17">Black</tspan>
+    </text>
+    <text x="140" y="151" fill="#f5f1e8" font-size="9" font-weight="400" letter-spacing="1.2">SRI LANKA</text>
+
+    <circle cx="338" cy="127" r="81" fill="#b3c29b" stroke="#f5f1e8" stroke-width="6"/>
+    <text x="338" y="114" fill="#1d301f" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="338">Green</tspan><tspan x="338" dy="17">Tea</tspan>
+    </text>
+    <text x="338" y="151" fill="#1d301f" font-size="9" font-weight="400" letter-spacing="1">CHUNMEE &#183; CHINA</text>
+
+    <circle cx="535" cy="127" r="81" fill="#b14f36" stroke="#f5f1e8" stroke-width="6"/>
+    <text x="535" y="114" fill="#f5f1e8" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="535">Da Hong</tspan><tspan x="535" dy="17">Pao</tspan>
+    </text>
+    <text x="535" y="151" fill="#f5f1e8" font-size="9" font-weight="400" letter-spacing="1.1">WUYI OOLONG</text>
+
+    <circle cx="140" cy="328" r="81" fill="#b14f36" stroke="#f5f1e8" stroke-width="6"/>
+    <text x="140" y="315" fill="#f5f1e8" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="140">Da Hong</tspan><tspan x="140" dy="17">Pao</tspan>
+    </text>
+    <text x="140" y="352" fill="#f5f1e8" font-size="9" font-weight="400" letter-spacing="1.1">WUYI OOLONG</text>
+
+    <circle cx="338" cy="328" r="81" fill="#5e6d5b" stroke="#eba064" stroke-width="6"/>
+    <text x="338" y="315" fill="#f5f1e8" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="338">Ceylon</tspan><tspan x="338" dy="17">Black</tspan>
+    </text>
+    <text x="338" y="352" fill="#f5f1e8" font-size="9" font-weight="400" letter-spacing="1.2">SRI LANKA</text>
+
+    <circle cx="535" cy="328" r="81" fill="#b3c29b" stroke="#f5f1e8" stroke-width="6"/>
+    <text x="535" y="315" fill="#1d301f" font-size="17" font-weight="900" letter-spacing="-.4">
+      <tspan x="535">Green</tspan><tspan x="535" dy="17">Tea</tspan>
+    </text>
+    <text x="535" y="352" fill="#1d301f" font-size="9" font-weight="400" letter-spacing="1">CHUNMEE &#183; CHINA</text>
+  </g>
+</svg>

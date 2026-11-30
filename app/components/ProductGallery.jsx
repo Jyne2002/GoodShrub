@@ -15,13 +15,13 @@ export default function ProductGallery({ product }) {
   if (product.assortment) {
     return <div className="product-gallery">
       <div className="product-visual product-visual-assortment" style={{ '--product-color': product.color }}>
-        <span className="assortment-coming-soon">Coming Soon</span>
+        <img className="assortment-pack-product-image" src="/assets/brand/assortment-pack-product.svg" alt="Six tea cans: two Ceylon Black, two Green Tea, and two Da Hong Pao." />
       </div>
     </div>;
   }
 
   const images = [
-    { src: `/assets/brand/${product.id}.png`, alt: `Goodshrub ${product.name} sparkling iced tea can` },
+    { src: `/assets/brand/${product.id}.png`, alt: `Good Shrub ${product.name} sparkling iced tea can` },
     ...(extraImages[product.id] || []),
   ];
   return <div className="product-gallery">

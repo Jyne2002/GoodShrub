@@ -42,6 +42,76 @@ test('cart icon shows the total packs and updates when cart quantities change', 
   await expect(page.getByRole('link', { name: 'Shopping cart, 3 items' })).toContainText('3');
 });
 
+test('assortment pack has a separate header button', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const assortmentLink = page.getByRole('link', { name: 'Assortment pack', exact: true });
+    await expect(assortmentLink).toBeVisible();
+    await expect(assortmentLink).toHaveAttribute('href', '/products/assortment-pack/');
+    const [teasBox, assortmentBox] = await Promise.all([
+      page.getByText('Our teas', { exact: true }).boundingBox(),
+      assortmentLink.boundingBox(),
+    ]);
+    const teasCenterY = teasBox.y + teasBox.height / 2;
+    const assortmentCenterY = assortmentBox.y + assortmentBox.height / 2;
+    expect(Math.abs(teasCenterY - assortmentCenterY)).toBeLessThan(2);
+    expect(assortmentBox.x).toBeGreaterThan(teasBox.x);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.getByRole('link', { name: 'Assortment pack', exact: true }).click();
+  await expect(page).toHaveURL(/\/products\/assortment-pack\/$/);
+});
+
+test('assortment artwork and details fill their screen sections', async ({ page, request }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 712, height: 370 }, { width: 768, height: 900 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/products/assortment-pack/');
+    const header = await page.locator('.site-header').boundingBox();
+    const cover = await page.locator('.assortment-cover-stage').boundingBox();
+    const coverMain = await page.locator('.assortment-cover-main').boundingBox();
+    const claims = await page.locator('.assortment-pack-claims').boundingBox();
+    const details = await page.locator('.assortment-pack-details').boundingBox();
+    const title = await page.locator('.assortment-cover-title').boundingBox();
+    const sticker = await page.locator('.assortment-cover-sticker').boundingBox();
+    await expect(page.getByRole('img', { name: 'Good Shrub', exact: true })).toBeVisible();
+    await expect(page.locator('.assortment-cover-main img')).toHaveCount(2);
+    await expect(page.locator('.assortment-flavor-band img')).toHaveCount(3);
+    await expect(page.locator('.assortment-claim')).toHaveCount(3);
+    await expect(page.locator('.assortment-claim-label')).toHaveText(['calories', 'sugar', 'sweeteners']);
+    await expect(page.locator('.assortment-pack-details-artwork')).toHaveAttribute('src', '/assets/brand/assortment-pack-details.jpg');
+    await expect(page.getByRole('img', { name: /Here’s the tea/ })).toBeVisible();
+    expect(cover.y).toBeGreaterThanOrEqual(header.height - 1);
+    expect(cover.y + cover.height).toBeLessThanOrEqual(viewport.height + 1);
+    expect(title.y).toBeGreaterThanOrEqual(coverMain.y - 1);
+    expect(title.y + title.height).toBeLessThanOrEqual(coverMain.y + coverMain.height + 1);
+    expect(Math.abs((title.y + title.height / 2) - (sticker.y + sticker.height / 2))).toBeLessThan(30);
+    expect(claims.y).toBeGreaterThanOrEqual(cover.y + cover.height - 1);
+    expect(details.y).toBeGreaterThanOrEqual(claims.y + claims.height - 1);
+    expect(Math.abs(details.height - viewport.height)).toBeLessThan(1);
+    const detailsArtwork = await page.locator('.assortment-pack-details-artwork').boundingBox();
+    expect(detailsArtwork.width).toBe(viewport.width);
+    expect(Math.abs(detailsArtwork.height - viewport.height)).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  const imagePaths = [
+    '/assets/brand/assortment-cover-elements/title-no-cal.png',
+    '/assets/brand/assortment-cover-elements/sticker.png',
+    '/assets/brand/assortment-cover-elements/flavor-ceylon.png',
+    '/assets/brand/assortment-cover-elements/flavor-green.png',
+    '/assets/brand/assortment-cover-elements/flavor-oolong.png',
+    '/assets/brand/assortment-page-pattern.png',
+    '/assets/brand/assortment-pack-details.jpg',
+  ];
+  for (const imagePath of imagePaths) {
+    const imageResponse = await request.get(imagePath);
+    expect(imageResponse.ok()).toBe(true);
+    const isJpeg = imagePath.endsWith('.jpg');
+    expect(imageResponse.headers()['content-type']).toContain(isJpeg ? 'image/jpeg' : 'image/png');
+    expect((await imageResponse.body()).subarray(0, isJpeg ? 2 : 8).toString('hex')).toBe(isJpeg ? 'ffd8' : '89504e470d0a1a0a');
+  }
+});
+
 test('contact form opens a WhatsApp message for the supplied number', async ({ page }) => {
   await page.goto('/contact/');
   await page.getByLabel('Name').fill('Tea Fan');

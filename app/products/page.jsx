@@ -5,12 +5,12 @@ export default function ProductsPage() {
     <div className="page-intro products-intro">
       <h1>All Products<span className="accent-dot">.</span></h1>
     </div>
-    <section className="product-grid" aria-label="All Goodshrub products">
+    <section className="product-grid" aria-label="All Good Shrub products">
       {products.map((product) => {
         const productHref = `/products/${product.id}/`;
         return <article className="product-card" key={product.id}>
           <a className={`product-card-art${product.assortment ? ' product-card-art-text' : ''}`} href={productHref} style={{ '--product-color': product.color }} aria-label={`View ${product.name} details`}>
-            {product.assortment ? <span className="product-card-coming-soon">Coming Soon</span> : <img src={`/assets/brand/${product.id}.png`} alt={`Goodshrub ${product.name} sparkling cold brew tea`} />}
+            {product.assortment ? <span className="product-card-coming-soon">Coming Soon</span> : <img src={`/assets/brand/${product.id}.png`} alt={`Good Shrub ${product.name} sparkling cold brew tea`} />}
           </a>
           <div className="product-card-copy">
             <p className="eyebrow">Sparkling cold brew tea</p>

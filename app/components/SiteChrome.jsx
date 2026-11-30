@@ -4,10 +4,11 @@ import ProductMenu from './ProductMenu';
 
 export function Header() {
   return <header className="site-header">
-    <a className="brand" href="/" aria-label="Goodshrub home"><img src="/assets/brand/goodshrub-logo.png" width="403" height="48" alt="Goodshrub" /></a>
+    <a className="brand" href="/" aria-label="Good Shrub home"><img src="/assets/brand/goodshrub-logo.png" width="403" height="48" alt="Good Shrub" /></a>
     <nav className="header-actions" aria-label="Main navigation">
       <a className="nav-link" href="/products/">All Products</a>
-      <ProductMenu products={products.map(({ id, name }) => ({ id, name }))} />
+      <ProductMenu products={products.filter(({ id }) => id !== 'assortment-pack').map(({ id, name }) => ({ id, name }))} />
+      <a className="nav-link assortment-nav-link" href="/products/assortment-pack/">Assortment pack</a>
       <a className="nav-link" href="/contact/">Contact us</a>
       <span className="nav-divider" aria-hidden="true" />
       <CartIconLink />
