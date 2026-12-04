@@ -7,22 +7,22 @@ export default function ProductsPage() {
     </div>
     <section className="product-grid" aria-label="All Good Shrub products">
       {products.map((product) => {
-        const productHref = `/products/${product.id}/`;
-        return <article className="product-card" key={product.id}>
-          <a className={`product-card-art${product.assortment ? ' product-card-art-text' : ''}`} href={productHref} style={{ '--product-color': product.color }} aria-label={`View ${product.name} details`}>
-            {product.assortment ? <span className="product-card-coming-soon">Coming Soon</span> : <img src={`/assets/brand/${product.id}.png`} alt={`Good Shrub ${product.name} sparkling cold brew tea`} />}
-          </a>
+        const productHref = product.assortment ? '/products/assortment-pack/buy/' : `/products/${product.id}/`;
+        return <a className="product-card" key={product.id} href={productHref} style={{ '--product-color': product.color }} aria-label={`Explore ${product.name}`}>
+          <div className="product-card-art">
+            <img src={product.assortment ? '/assets/brand/assortment-pack-product.svg' : `/assets/brand/${product.id}-can.png`} alt={product.assortment ? 'Six tea cans in the Assortment Pack' : `Good Shrub ${product.name} sparkling cold brew tea`} />
+          </div>
           <div className="product-card-copy">
             <p className="eyebrow">Sparkling cold brew tea</p>
-            <h2><a href={productHref}>{product.name}</a></h2>
+            <h2>{product.name}</h2>
             <p className="product-card-subtitle">{product.subtitlePrefix ? <><span className="subtitle-prefix">{product.subtitlePrefix} </span><strong>{product.subtitle}</strong></> : product.subtitle}</p>
             <p className="product-card-description">{product.description}</p>
             <div className="product-card-footer">
-              <p>{formatPrice(product.price)} <span>per 6-pack</span></p>
-              <a className="button button-dark" href={productHref}>{product.assortment ? 'View pack' : 'View tea'}</a>
+              <p>{formatPrice(product.price)} <span>per {product.assortment ? 'box' : 'can'}</span></p>
+              <span className="button button-light product-card-explore" aria-hidden="true">Explore</span>
             </div>
           </div>
-        </article>;
+        </a>;
       })}
     </section>
   </main>;

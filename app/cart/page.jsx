@@ -1,13 +1,116 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
-import { products, whatsappLink, formatPrice, CART_STORAGE_KEY, CART_UPDATED_EVENT } from '../products';
+import { products, whatsappLink, formatPrice, CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart } from '../products';
+
+function getCartItems(cart) {
+  return products.flatMap((product) => {
+    const quantity = cartQuantity(cart, product.id);
+    return quantity > 0 ? [{
+      key: product.id,
+      product,
+      quantity,
+      price: product.price,
+      variant: product.assortment ? 'box' : 'can',
+    }] : [];
+  });
+}
+
+function getUnit(item) {
+  return item.variant === 'box' ? 'box' : 'can';
+}
+
+function getCartProductHref(product) {
+  return product.assortment ? '/products/assortment-pack/buy/' : `/products/${product.id}/`;
+}
 
 export default function CartPage() {
   const [cart, setCart] = useState(null);
-  useEffect(() => { try { setCart(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '{}') || {}); } catch { setCart({}); } }, []);
-  function update(id, quantity) { const next = { ...cart }; if (quantity <= 0) delete next[id]; else next[id] = Math.min(99, quantity); setCart(next); localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next)); window.dispatchEvent(new Event(CART_UPDATED_EVENT)); }
-  const items = products.filter((product) => Number(cart?.[product.id]) > 0);
-  const total = items.reduce((sum, item) => sum + item.price * Number(cart[item.id]), 0);
-  const message = `Hello Good Shrub! I’d like to ask about these teas:\n${items.map((item) => `- ${item.name}: ${cart[item.id]} ${Number(cart[item.id]) === 1 ? '6-pack' : '6-packs'}`).join('\n')}\nPlease let me know about availability.`;
-  return <main id="main" className="inner-page cart-page"><div className="page-intro"><p className="eyebrow">A little something good</p><h1>Your cart<span className="accent-dot">.</span></h1><p>Your favourite teas, all in one place. Each pack contains 6 cans.</p></div>{cart === null ? <p>Loading your cart…</p> : items.length === 0 ? <div className="empty-cart"><h2>Nothing brewing here yet.</h2><p>Discover the teas that make every moment a little more refreshing.</p><a className="button button-dark" href="/products/green-tea/">Explore our teas</a></div> : <div className="cart-layout"><div className="cart-items">{items.map((item) => <article className="cart-item" key={item.id}><a className={`cart-image${item.assortment ? ' cart-image-coming-soon' : ''}`} style={{ '--product-color': item.color }} href={`/products/${item.id}/`}>{item.assortment ? <span>Coming Soon</span> : <img src={`/assets/brand/${item.id}.png`} alt={`${item.name} can`} />}</a><div className="cart-item-info"><p className="eyebrow">Sparkling iced tea</p><h2><a href={`/products/${item.id}/`}>{item.name}</a></h2><p>{item.origin}</p><p className="cart-price">{formatPrice(item.price)} per 6-pack</p><div className="cart-item-actions"><div className="quantity-control"><button type="button" aria-label={`Decrease ${item.name} quantity`} disabled={Number(cart[item.id]) <= 1} onClick={() => update(item.id, Number(cart[item.id]) - 1)}>−</button><span aria-label={`6-packs: ${cart[item.id]}`}>{cart[item.id]}</span><button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => update(item.id, Number(cart[item.id]) + 1)}>+</button></div><button className="text-button" type="button" onClick={() => update(item.id, 0)}>Remove</button></div></div></article>)}</div><aside className="cart-summary"><p className="eyebrow">Your selection</p><h2>Ready for good tea?</h2><div className="cart-total"><span>Estimated total</span><strong>{formatPrice(total)}</strong></div><p>All teas are sold in 6-packs. Contact us to confirm availability.</p><a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Ask about your cart</a><a className="continue-link" href="/products/green-tea/">Continue exploring</a></aside></div>}</main>;
+  const [cartError, setCartError] = useState('');
+
+  useEffect(() => {
+    try {
+      setCart(loadCart());
+    } catch (error) {
+      console.error('Unable to load the saved cart.', error);
+      setCart({});
+      setCartError('Your saved cart could not be loaded.');
+    }
+  }, []);
+
+  function update(key, quantity) {
+    const next = { ...cart };
+    if (quantity <= 0) delete next[key];
+    else next[key] = Math.trunc(quantity);
+
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {
+      console.error('Unable to save the updated cart.', error);
+      setCartError('Your cart could not be updated. Please try again.');
+      return;
+    }
+
+    setCart(next);
+    setCartError('');
+    window.dispatchEvent(new Event(CART_UPDATED_EVENT));
+  }
+
+  const items = getCartItems(cart);
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const message = `Hello Good Shrub! I’d like to ask about these teas:\n${items.map((item) => {
+    const unit = getUnit(item);
+    const unitCount = item.quantity === 1 ? unit : `${unit}s`;
+    return `- ${item.product.name}: ${item.quantity} ${unitCount}`;
+  }).join('\n')}\nPlease let me know about availability.`;
+
+  return <main id="main" className="inner-page cart-page">
+    <div className="page-intro">
+      <p className="eyebrow">A little something good</p>
+      <h1>Your cart<span className="accent-dot">.</span></h1>
+      <p>Individual teas are $2.50 per can. The Assortment Pack includes six cans.</p>
+    </div>
+    {cartError && <p className="cart-error" role="alert">{cartError}</p>}
+    {cart === null ? <p>Loading your cart…</p> : items.length === 0 ? <div className="empty-cart">
+      <h2>Nothing brewing here yet.</h2>
+      <p>Discover the teas that make every moment a little more refreshing.</p>
+      <a className="button button-dark" href="/products/green-tea/">Explore our teas</a>
+    </div> : <div className="cart-layout">
+      <div className="cart-items">
+        {items.map((item) => {
+          const unit = getUnit(item);
+          const productHref = getCartProductHref(item.product);
+          const productImage = item.product.assortment
+            ? <img className="assortment-pack-product-image" src="/assets/brand/assortment-pack-product.svg" alt="Six tea cans in the Assortment Pack" />
+            : <img src={`/assets/brand/${item.product.id}-can.png`} alt={`${item.product.name} can`} />;
+          const variantLabel = item.variant === 'box' ? ' Assortment Pack' : '';
+
+          return <article className="cart-item" key={item.key}>
+            <a className="cart-image" style={{ '--product-color': item.product.color }} href={productHref}>{productImage}</a>
+            <div className="cart-item-info">
+              <p className="eyebrow">{item.variant === 'box' ? 'Six-can box' : 'Individual can'}</p>
+              <h2><a href={productHref}>{item.product.name}</a></h2>
+              <p>{item.product.origin}</p>
+              <p className="cart-price">{formatPrice(item.price)} per {unit}</p>
+              <div className="cart-item-actions">
+                <div className="quantity-control">
+                  <button type="button" aria-label={`Decrease ${item.product.name}${variantLabel} quantity`} disabled={item.quantity <= 1} onClick={() => update(item.key, item.quantity - 1)}>−</button>
+                  <span aria-label={`${unit === 'can' ? 'Cans' : 'Boxes'}: ${item.quantity}`}>{item.quantity}</span>
+                  <button type="button" aria-label={`Increase ${item.product.name}${variantLabel} quantity`} onClick={() => update(item.key, item.quantity + 1)}>+</button>
+                </div>
+                <button className="text-button" type="button" aria-label={`Remove ${item.product.name}${variantLabel}`} onClick={() => update(item.key, 0)}>Remove</button>
+              </div>
+            </div>
+          </article>;
+        })}
+      </div>
+      <aside className="cart-summary">
+        <p className="eyebrow">Your selection</p>
+        <h2>Ready for good tea?</h2>
+        <div className="cart-total"><span>Estimated total</span><strong>{formatPrice(total)}</strong></div>
+        <p>Individual teas are sold by the can. Each Assortment Pack contains six cans. Contact us to confirm availability.</p>
+        <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Ask about your cart</a>
+        <a className="continue-link" href="/products/green-tea/">Continue exploring</a>
+      </aside>
+    </div>}
+  </main>;
 }

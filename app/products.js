@@ -1,4 +1,6 @@
-﻿export const products = [
+export const SINGLE_CAN_PRICE = 2.5;
+
+export const products = [
   {
     id: 'green-tea', name: 'Green Tea', subtitle: 'A classic Chinese Chunmee Green', origin: 'Jiangxi Province, China',
     description: 'A traditional Chunmee from Jiangxi’s Green Tea Golden Triangle, grown around 500 metres above sea level. Expect a mellow cup with chestnut and soft soybean notes, brisk clarity and a sweet finish.',
@@ -14,7 +16,7 @@
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
-    price: 14.9, color: '#d9e2c9',
+    price: SINGLE_CAN_PRICE, color: '#d9e2c9',
   },
   {
     id: 'ceylon-black', name: 'Ceylon Black', subtitle: 'Grown in a rich tropical rainforest', origin: 'Lumbini Valley, Sri Lanka',
@@ -30,7 +32,7 @@
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
-    price: 14.9, color: '#ead8c7',
+    price: SINGLE_CAN_PRICE, color: '#ead8c7',
   },
   {
     id: 'da-hong-pao', name: 'Da Hong Pao', subtitle: 'A remarkable oolong', origin: 'Wuyi Mountains, China',
@@ -47,22 +49,58 @@
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
-    price: 14.9, color: '#e9dfc9',
+    price: SINGLE_CAN_PRICE, color: '#e9dfc9',
   },
   {
-    id: 'assortment-pack', name: 'Assortment collection', subtitle: 'Two cans each of our three teas', subtitlePrefix: '6 cans -', origin: 'A mix of all three teas',
-    description: 'A six-can variety pack with two cans each of Green Tea, Ceylon Black and Da Hong Pao.',
+    id: 'assortment-pack', name: 'Assortment Pack', subtitle: 'Two cans each of our three teas', subtitlePrefix: '6 cans -', origin: 'A mix of all three teas',
+    description: 'A six-can assortment pack with two cans each of Green Tea, Ceylon Black and Da Hong Pao.',
     assortment: [
       { id: 'green-tea', quantity: 2 },
       { id: 'ceylon-black', quantity: 2 },
       { id: 'da-hong-pao', quantity: 2 },
     ],
-    price: 14.9, color: '#e4eadf',
+    price: 14, color: '#e4eadf',
   },
 ];
 
 export const whatsappNumber = '13648886830';
-export const CART_STORAGE_KEY = 'goodshrub-cart-packs';
+export const CART_STORAGE_KEY = 'goodshrub-cart';
+export const LEGACY_CART_STORAGE_KEY = 'goodshrub-cart-packs';
 export const CART_UPDATED_EVENT = 'goodshrub-cart-updated';
-export const formatPrice = (price) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price);
+export const singleCanCartKey = (productId) => `${productId}:single`;
+export const cartQuantity = (cart, key) => {
+  const quantity = Number(cart?.[key]);
+  return Number.isFinite(quantity) ? Math.max(0, Math.trunc(quantity)) : 0;
+};
+const parseCart = (serialized) => {
+  const cart = JSON.parse(serialized);
+  if (!cart || typeof cart !== 'object' || Array.isArray(cart)) {
+    throw new TypeError('The saved cart is not a valid item list.');
+  }
+  return cart;
+};
+export const loadCart = () => {
+  const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+  if (savedCart !== null) return parseCart(savedCart);
+
+  const legacyCart = localStorage.getItem(LEGACY_CART_STORAGE_KEY);
+  if (legacyCart === null) return {};
+
+  const previousCart = parseCart(legacyCart);
+  const migratedCart = {};
+  for (const product of products) {
+    const quantity = product.assortment
+      ? cartQuantity(previousCart, product.id)
+      : cartQuantity(previousCart, product.id) * 6 + cartQuantity(previousCart, singleCanCartKey(product.id));
+    if (quantity > 0) migratedCart[product.id] = quantity;
+  }
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(migratedCart));
+  return migratedCart;
+};
+export const formatPrice = (price) => new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
+  maximumFractionDigits: 2,
+}).format(price);
 export const whatsappLink = (message = '') => `https://wa.me/${whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`;

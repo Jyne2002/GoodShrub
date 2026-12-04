@@ -1,15 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { CART_STORAGE_KEY, CART_UPDATED_EVENT, products } from '../products';
+import { CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart, products } from '../products';
 
 function readCartCount() {
   try {
-    const cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '{}');
-    if (!cart || typeof cart !== 'object' || Array.isArray(cart)) return 0;
-    return products.reduce((count, product) => {
-      const packs = Number(cart[product.id]);
-      return count + (Number.isFinite(packs) ? Math.max(0, Math.trunc(packs)) : 0);
-    }, 0);
+    const cart = loadCart();
+    return products.reduce((count, product) => count + cartQuantity(cart, product.id), 0);
   } catch (error) {
     console.error('Unable to read the saved cart count.', error);
     return 0;

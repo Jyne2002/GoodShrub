@@ -5,11 +5,11 @@ export default function ProductDetails({ product }) {
     return <section className="product-details" aria-labelledby={`product-details-${product.id}`}>
       <div className="product-details-story">
         <p className="eyebrow">Pack contents</p>
-        <h2 id={`product-details-${product.id}`}>Three teas. Two cans each.</h2>
-        <p>This mixed 6-pack brings together Green Tea, Ceylon Black, and Da Hong Pao, with two cans of each.</p>
+        <h2 id={`product-details-${product.id}`}>Good things come in six.</h2>
+        <p>The Assortment Pack brings together Green Tea, Ceylon Black, and Da Hong Pao, with two cans of each.</p>
       </div>
       <div className="product-details-card">
-        <h3>Inside this 6-pack</h3>
+        <h3>Inside the Assortment Pack</h3>
         <dl className="product-details-list">
           {product.assortment.map(({ id, quantity }) => {
             const tea = products.find((item) => item.id === id);
