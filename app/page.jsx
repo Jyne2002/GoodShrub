@@ -125,7 +125,7 @@ export default function HomePage() {
 
     <section className="home-story home-section" id="our-story" aria-labelledby="story-title">
       <figure className="home-story-visual">
-        <TimedImageCarousel className="home-story-image" images={storyImages} />
+        <TimedImageCarousel className="home-story-image" images={storyImages} slide progress interval={5000} />
       </figure>
       <div className="home-story-copy">
         <p className="eyebrow">A long love affair with tea</p>

@@ -1,6 +1,6 @@
 ﻿'use client';
 import { useState } from 'react';
-import { CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, formatPrice, loadCart } from '../products';
+import { CART_OPEN_EVENT, CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, formatPrice, loadCart } from '../products';
 
 export default function AddToCart({ product }) {
   const [quantity, setQuantity] = useState(1);
@@ -33,7 +33,7 @@ export default function AddToCart({ product }) {
     </div>
     <button className="button button-dark" type="button" onClick={add}>Add to cart</button>
     <div className="added-message" aria-live="polite">
-      {added && <>{quantity} {quantity === 1 ? unit : `${unit}s`} added to your cart. <a href="/cart/">View cart</a></>}
+      {added && <>{quantity} {quantity === 1 ? unit : `${unit}s`} added to your cart. <a href="/cart/" onClick={(event) => { event.preventDefault(); window.dispatchEvent(new Event(CART_OPEN_EVENT)); }}>View cart</a></>}
       {error && <span role="alert">{error}</span>}
     </div>
   </div>;

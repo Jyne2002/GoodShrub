@@ -1,5 +1,6 @@
 ﻿import './globals.css';
 import { Header, Footer } from './components/SiteChrome';
+import CartDrawer from './components/CartDrawer';
 
 export const metadata = {
   title: 'Good Shrub | Cold Brew Tea',
@@ -10,5 +11,5 @@ export const metadata = {
 };
 export const viewport = { themeColor: '#49574d' };
 export default function RootLayout({ children }) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><Header />{children}<Footer /></body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><Header /><CartDrawer />{children}<Footer /></body></html>;
 }

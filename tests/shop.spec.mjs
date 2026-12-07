@@ -21,18 +21,20 @@ test('product navigation and cart persist across pages and reloads', async ({ pa
   await page.getByRole('button', { name: 'Increase quantity' }).click();
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await page.getByRole('link', { name: 'View cart' }).click();
-  await expect(page.getByText('$5')).toBeVisible();
-  await expect(page.locator('.cart-image img')).toHaveAttribute('src', '/assets/brand/ceylon-black-can.png');
+  const drawer = page.getByRole('dialog', { name: 'Your cart' });
+  await expect(drawer.getByText('$5')).toBeVisible();
+  await expect(drawer.locator('.cart-image img')).toHaveAttribute('src', '/assets/brand/ceylon-black-can.png');
   await page.reload();
-  await expect(page.getByLabel('Cans: 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Shopping cart, 2 items' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your cart' }).getByLabel('Cans: 2')).toBeVisible();
   await page.getByRole('button', { name: 'Increase Ceylon Black quantity' }).click();
-  await expect(page.getByText('$7.50')).toBeVisible();
-  const inquiry = page.getByRole('link', { name: 'Ask about your cart' });
+  await expect(page.getByRole('dialog', { name: 'Your cart' }).getByText('$7.50')).toBeVisible();
+  const inquiry = page.getByRole('dialog', { name: 'Your cart' }).getByRole('link', { name: 'Ask about your cart' });
   await expect(inquiry).toHaveAttribute('href', /wa\.me\/13648886830/);
   expect(decodeURIComponent(await inquiry.getAttribute('href'))).toContain('Ceylon Black: 3 cans');
   await page.getByRole('button', { name: 'Decrease Ceylon Black quantity' }).click();
   await page.getByRole('button', { name: 'Decrease Ceylon Black quantity' }).click();
-  await expect(page.getByLabel('Cans: 1')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Your cart' }).getByLabel('Cans: 1')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Decrease Ceylon Black quantity' })).toBeDisabled();
   await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByText('Nothing brewing here yet.')).toBeVisible();
@@ -42,12 +44,51 @@ test('cart icon shows the total cans and updates when cart quantities change', a
   await page.goto('/products/green-tea/');
   await page.locator('#quantity').fill('2');
   await page.getByRole('button', { name: 'Add to cart' }).click();
-  await expect(page.getByRole('link', { name: 'Shopping cart, 2 items' })).toContainText('2');
-  await page.getByRole('link', { name: 'Shopping cart, 2 items' }).click();
+  await expect(page.getByRole('button', { name: 'Shopping cart, 2 items' })).toContainText('2');
+  await page.getByRole('button', { name: 'Shopping cart, 2 items' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your cart' })).toBeVisible();
   await page.getByRole('button', { name: 'Increase Green Tea quantity' }).click();
-  await expect(page.getByRole('link', { name: 'Shopping cart, 3 items' })).toContainText('3');
+  await expect(page.getByRole('button', { name: 'Shopping cart, 3 items' })).toContainText('3');
+  await page.getByRole('button', { name: 'Close cart' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your cart' })).not.toBeVisible();
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Shopping cart, 3 items' })).toContainText('3');
+  await expect(page.getByRole('button', { name: 'Shopping cart, 3 items' })).toContainText('3');
+});
+
+test('cart drawer closes with Escape and keeps its footer visible while scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.addInitScript(() => {
+    localStorage.setItem('goodshrub-cart', JSON.stringify({
+      'green-tea': 1,
+      'ceylon-black': 1,
+      'da-hong-pao': 1,
+      'assortment-pack': 1,
+    }));
+  });
+  await page.goto('/products/green-tea/');
+  await page.getByRole('button', { name: 'Shopping cart, 4 items' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Your cart' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('heading', { name: 'Your cart' })).toBeVisible();
+  await expect(drawer.getByText('Subtotal')).toBeVisible();
+  const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(accessibility.violations).toEqual([]);
+  const scrollArea = drawer.locator('.cart-drawer-scroll');
+  const footer = drawer.locator('.cart-drawer-footer');
+  expect(await scrollArea.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  const initialFooterY = (await footer.boundingBox()).y;
+  await scrollArea.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+  await expect.poll(async () => (await footer.boundingBox()).y).toBe(initialFooterY);
+  expect((await footer.boundingBox()).y + (await footer.boundingBox()).height).toBeLessThanOrEqual(640);
+  await page.keyboard.press('Escape');
+  await expect(drawer).not.toBeVisible();
+});
+
+test('empty cart Explore our teas opens the all-products page', async ({ page }) => {
+  await page.goto('/products/green-tea/');
+  await page.getByRole('button', { name: 'Shopping cart' }).click();
+  await page.getByRole('dialog', { name: 'Your cart' }).getByRole('link', { name: 'Explore our teas' }).click();
+  await expect(page).toHaveURL(/\/products\/$/);
 });
 
 test('legacy saved six-pack carts migrate to individual cans without changing the Assortment Pack', async ({ page }) => {
@@ -60,19 +101,28 @@ test('legacy saved six-pack carts migrate to individual cans without changing th
   });
   await page.goto('/cart/');
 
-  await expect(page.getByLabel('Cans: 15')).toBeVisible();
-  await expect(page.getByLabel('Boxes: 1')).toBeVisible();
-  await expect(page.getByText('$51.50')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Shopping cart, 16 items' })).toContainText('16');
+  await expect(page.locator('#main').getByLabel('Cans: 15')).toBeVisible();
+  await expect(page.locator('#main').getByLabel('Boxes: 1')).toBeVisible();
+  await expect(page.locator('#main').getByText('$51.50')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Shopping cart, 16 items' })).toContainText('16');
   const savedCart = await page.evaluate(() => JSON.parse(localStorage.getItem('goodshrub-cart')));
   expect(savedCart).toEqual({ 'green-tea': 15, 'assortment-pack': 1 });
 });
 
 test('Assortment Pack remains a six-can product at $14', async ({ page }) => {
+  await page.setViewportSize({ width: 1686, height: 864 });
   await page.goto('/products/assortment-pack/buy/');
   await expect(page.locator('.product-price')).toHaveText('$14 per box');
   await expect(page.getByLabel('Quantity (boxes)')).toHaveValue('1');
   await expect(page.getByRole('radio')).toHaveCount(0);
+  const footerMetrics = await page.evaluate(() => {
+    const footer = document.querySelector('.site-footer');
+    return {
+      documentHeight: document.documentElement.scrollHeight,
+      footerBottom: footer.getBoundingClientRect().bottom + window.scrollY,
+    };
+  });
+  expect(footerMetrics.documentHeight).toBeLessThanOrEqual(Math.ceil(footerMetrics.footerBottom + 1));
 });
 
 test('Our Tea dropdown and Discover link reach their intended destinations', async ({ page }) => {

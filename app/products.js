@@ -67,6 +67,7 @@ export const whatsappNumber = '13648886830';
 export const CART_STORAGE_KEY = 'goodshrub-cart';
 export const LEGACY_CART_STORAGE_KEY = 'goodshrub-cart-packs';
 export const CART_UPDATED_EVENT = 'goodshrub-cart-updated';
+export const CART_OPEN_EVENT = 'goodshrub-cart-open';
 export const singleCanCartKey = (productId) => `${productId}:single`;
 export const cartQuantity = (cart, key) => {
   const quantity = Number(cart?.[key]);

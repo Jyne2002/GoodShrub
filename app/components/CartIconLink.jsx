@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart, products } from '../products';
+import { CART_OPEN_EVENT, CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart, products } from '../products';
 
 function readCartCount() {
   try {
@@ -31,8 +31,8 @@ export default function CartIconLink() {
   }, []);
 
   const label = count > 0 ? `Shopping cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Shopping cart';
-  return <a className="icon-link" href="/cart/" aria-label={label}>
+  return <button className="icon-link cart-icon-button" type="button" aria-label={label} onClick={() => window.dispatchEvent(new Event(CART_OPEN_EVENT))}>
     <img src="/assets/brand/shopping-cart.png" alt="" />
     {count > 0 && <span className="cart-count" key={count} aria-hidden="true">{count > 99 ? '99+' : count}</span>}
-  </a>;
+  </button>;
 }

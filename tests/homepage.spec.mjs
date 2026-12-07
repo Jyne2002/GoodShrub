@@ -26,7 +26,7 @@ test('homepage introduces the range and links to the real shop pages', async ({ 
     leftPattern: (() => {
       const layer = element.querySelector('.home-hero-left-pattern');
       const style = getComputedStyle(layer);
-      return { image: style.backgroundImage, size: style.backgroundSize, filter: style.filter, opacity: style.opacity, clipPath: style.clipPath };
+      return { image: style.backgroundImage, size: style.backgroundSize, filter: style.filter, opacity: style.opacity, clipPath: style.clipPath, maskImage: style.maskImage };
     })(),
     products: getComputedStyle(element.querySelector('.home-hero-products')).backgroundColor,
   }));
@@ -41,16 +41,44 @@ test('homepage introduces the range and links to the real shop pages', async ({ 
   expect(heroBackground.leftPattern.size).toBe('cover');
   expect(heroBackground.leftPattern.filter).toBe('brightness(0.78)');
   expect(heroBackground.leftPattern.opacity).toBe('0.45');
-  expect(heroBackground.leftPattern.clipPath).toContain('50%');
+  expect(heroBackground.leftPattern.clipPath).toBe('none');
+  expect(heroBackground.leftPattern.maskImage).toContain('linear-gradient');
   expect(heroBackground.products).toBe('rgba(0, 0, 0, 0)');
   expect(await page.locator('.home-hero').evaluate((element) => getComputedStyle(element).backgroundImage)).toBe('none');
   expect(await page.locator('.home-highlights').evaluate((element) => element.nextElementSibling.classList.contains('home-claims'))).toBe(true);
   const rangeBackground = await page.locator('.home-range-background').evaluate((element) => {
     const style = getComputedStyle(element, '::before');
-    return { image: style.backgroundImage, direction: style.transform };
+    const range = element.getBoundingClientRect();
+    const assortment = element.nextElementSibling.getBoundingClientRect();
+    return {
+      image: style.backgroundImage,
+      size: style.backgroundSize,
+      direction: style.transform,
+      rangeBottom: range.bottom,
+      assortmentTop: assortment.top,
+    };
   });
-  expect(rangeBackground.image).toContain('/assets/brand/brewing-pattern.png');
-  expect(rangeBackground.direction).not.toBe('none');
+  expect(rangeBackground.image).toContain('/assets/brand/brewing-pattern-mirrored.png');
+  expect(rangeBackground.size).toBe('cover');
+  expect(rangeBackground.direction).toBe('none');
+  expect(Math.abs(rangeBackground.rangeBottom - rangeBackground.assortmentTop)).toBeLessThan(1);
+  const storyBackground = await page.locator('.home-story').evaluate((element) => {
+    const style = getComputedStyle(element, '::before');
+    const bounds = element.getBoundingClientRect();
+    return {
+      image: style.backgroundImage,
+      size: style.backgroundSize,
+      opacity: style.opacity,
+      left: bounds.left,
+      width: bounds.width,
+      viewportWidth: window.innerWidth,
+    };
+  });
+  expect(storyBackground.image).toContain('/assets/brand/brewing-pattern-mirrored.png');
+  expect(storyBackground.size).toBe('cover');
+  expect(storyBackground.opacity).toBe('0.5');
+  expect(storyBackground.left).toBe(0);
+  expect(storyBackground.width).toBe(storyBackground.viewportWidth);
   await expect(page.locator('.home-hero-products img')).toHaveCount(3);
   const activeHeroCan = page.locator('.home-hero-products img[data-active="true"]');
   await expect(activeHeroCan).toHaveCount(1);
@@ -83,14 +111,17 @@ test('homepage introduces the range and links to the real shop pages', async ({ 
   await expect(storyImage).toHaveAttribute('width', /^(1086|1122)$/);
   await expect(storyImage).toHaveAttribute('height', /^(1402|1448)$/);
   await expect(storyImage).toHaveCSS('object-fit', 'cover');
-  await expect(storyImage).toHaveCSS('transition-property', 'opacity, filter');
-  await expect(storyImage).toHaveCSS('transition-duration', '0.7s, 0.7s');
+  await expect(storyImage).toHaveCSS('transition-property', 'transform');
+  await expect(storyImage).toHaveCSS('transition-duration', '0.45s');
+  await expect(page.locator('.home-story-progress-fill')).toHaveCSS('animation-name', 'home-story-progress');
+  await expect(page.locator('.home-story-progress-fill')).toHaveCSS('animation-duration', '5s');
   const storyImageBox = await storyImage.boundingBox();
   const storyFrameBox = await page.locator('.home-story-visual').boundingBox();
-  expect(storyImageBox.width).toBeLessThan(storyFrameBox.width);
-  expect(storyImageBox.height).toBeLessThan(storyFrameBox.height);
-  expect(storyImageBox.width / storyFrameBox.width).toBeCloseTo(0.9, 1);
-  expect(storyImageBox.height / storyFrameBox.height).toBeCloseTo(0.9, 1);
+  expect(storyImageBox.width / storyFrameBox.width).toBeCloseTo(1, 1);
+  expect(storyImageBox.height / storyFrameBox.height).toBeCloseTo(1, 1);
+  expect(storyFrameBox.width).toBeLessThanOrEqual(440);
+  const storyCopyBox = await page.locator('.home-story-copy').boundingBox();
+  expect(storyCopyBox.y).toBeCloseTo(storyFrameBox.y, 0);
   const storyImageBoxes = await page.locator('.home-story-visual img').evaluateAll((images) => images.map((image) => {
     const { width, height } = image.getBoundingClientRect();
     return { width, height };
@@ -98,8 +129,14 @@ test('homepage introduces the range and links to the real shop pages', async ({ 
   expect(storyImageBoxes).toHaveLength(2);
   expect(storyImageBoxes[0].width).toBe(storyImageBoxes[1].width);
   expect(storyImageBoxes[0].height).toBe(storyImageBoxes[1].height);
-  const storyTopPadding = await page.locator('.home-story').evaluate((section) => parseFloat(getComputedStyle(section).paddingTop));
-  expect(storyTopPadding).toBeLessThan(80);
+  const storySpacing = await page.locator('.home-story').evaluate((section) => ({
+    topPadding: parseFloat(getComputedStyle(section).paddingTop),
+    bottomPadding: parseFloat(getComputedStyle(section).paddingBottom),
+  }));
+  expect(storySpacing.topPadding).toBeLessThan(40);
+  expect(storySpacing.bottomPadding).toBeLessThan(60);
+  const brewTopPadding = await page.locator('.home-brew').evaluate((section) => parseFloat(getComputedStyle(section).paddingTop));
+  expect(brewTopPadding).toBeLessThan(70);
   await expect(page.locator('.home-story-visual')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.getByText('Now available', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Shop now' })).toHaveAttribute('href', '/products/');
@@ -171,19 +208,23 @@ test('homepage introduces the range and links to the real shop pages', async ({ 
   expect(externalRequests).toEqual([]);
 });
 
-test('Our Story photos alternate every two seconds', async ({ page }) => {
+test('Our Story photos slide with their progress indicator', async ({ page }) => {
   await page.goto('/');
   const storyImage = page.locator('.home-story-visual img[data-active="true"]');
+  const progressBar = page.locator('.home-story-progress-fill');
+  await expect(progressBar).toHaveCount(1);
   const initialSource = await storyImage.getAttribute('src');
   expect([
     '/assets/brand/home-story-da-hong-pao.jpeg',
     '/assets/brand/home-story-ceylon-black.jpeg',
   ]).toContain(initialSource);
 
-  await expect(storyImage).not.toHaveAttribute('src', initialSource, { timeout: 2500 });
+  await expect(storyImage).not.toHaveAttribute('src', initialSource, { timeout: 5500 });
+  await expect(page.locator('.home-story-visual img[data-slide-state="previous"]')).toHaveAttribute('src', initialSource);
+  await expect(storyImage).toHaveAttribute('data-slide-state', 'active');
   const nextSource = await storyImage.getAttribute('src');
   expect(nextSource).not.toBe(initialSource);
-  await expect(storyImage).toHaveAttribute('src', initialSource, { timeout: 2500 });
+  await expect(storyImage).toHaveAttribute('src', initialSource, { timeout: 5500 });
 });
 
 test('homepage rotates through the individual tea cans every two seconds', async ({ page }) => {
@@ -236,19 +277,38 @@ test('homepage fits mobile and desktop widths without horizontal scrolling', asy
     const hero = await page.locator('.home-hero').boundingBox();
     await expect(page.locator('.home-hero-products')).toHaveCSS('overflow', 'hidden');
     if (width <= 600) {
+      const storyLayout = await page.locator('.home-story').evaluate((section) => ({
+        frame: section.querySelector('.home-story-visual').getBoundingClientRect().toJSON(),
+        copy: section.querySelector('.home-story-copy').getBoundingClientRect().toJSON(),
+        patternOpacity: getComputedStyle(section, '::before').opacity,
+      }));
+      expect(storyLayout.copy.top).toBeGreaterThan(storyLayout.frame.bottom);
+      expect(storyLayout.frame.width).toBeGreaterThan(width * 0.65);
+      expect(storyLayout.patternOpacity).toBe('0.24');
       const mobileProductBackground = await page.locator('.home-hero-products').evaluate((element) => ({
         color: getComputedStyle(element).backgroundColor,
-        pattern: getComputedStyle(element, '::before').backgroundImage,
       }));
-      expect(mobileProductBackground.color).toBe('rgb(255, 255, 255)');
-      expect(mobileProductBackground.pattern).toContain('/assets/brand/pattern.png');
-      await expect(page.locator('.home-hero-copy')).toHaveCSS('background-color', 'rgb(184, 197, 172)');
+      expect(mobileProductBackground.color).toBe('rgba(0, 0, 0, 0)');
+      await expect(page.locator('.home-hero-copy')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       await expect(page.locator('.home-hero-copy', { has: page.locator('h1') })).toHaveCSS('color', 'rgb(32, 43, 33)');
-      const mobilePattern = await page.locator('.home-hero-copy').evaluate((element) => {
+      const mobilePattern = await page.locator('.home-hero').evaluate((element) => {
         const style = getComputedStyle(element, '::before');
-        return { filter: style.filter, opacity: style.opacity };
+        const bounds = element.getBoundingClientRect();
+        return {
+          image: style.backgroundImage,
+          size: style.backgroundSize,
+          filter: style.filter,
+          opacity: style.opacity,
+          left: bounds.left,
+          width: bounds.width,
+        };
       });
-      expect(mobilePattern).toEqual({ filter: 'brightness(0.78)', opacity: '0.45' });
+      expect(mobilePattern.image).toContain('/assets/brand/pattern.png');
+      expect(mobilePattern.size).toBe('cover');
+      expect(mobilePattern.filter).toBe('brightness(0.78)');
+      expect(mobilePattern.opacity).toBe('0.35');
+      expect(mobilePattern.left).toBe(0);
+      expect(mobilePattern.width).toBe(width);
     }
     expect(heroCan.y).toBeGreaterThan(heroPanel.y);
     expect(heroCan.height).toBeGreaterThan(heroPanel.height);
