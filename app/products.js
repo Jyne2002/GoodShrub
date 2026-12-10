@@ -2,13 +2,15 @@ export const SINGLE_CAN_PRICE = 2.5;
 
 export const products = [
   {
-    id: 'green-tea', name: 'Green Tea', subtitle: 'A classic Chinese Chunmee Green', origin: 'Jiangxi Province, China',
-    description: 'A traditional Chunmee from Jiangxi’s Green Tea Golden Triangle, grown around 500 metres above sea level. Expect a mellow cup with chestnut and soft soybean notes, brisk clarity and a sweet finish.',
+    id: 'green-tea', name: 'Green Tea', subtitle: 'Golden Triangle Selection', origin: 'Jiangxi Province, China',
+    description: 'An exceptional Chunmee from China’s celebrated Green Tea Golden Triangle, shaped in the traditional style and grown at approximately 500 metres above sea level.',
     details: {
       story: [
-        'Grown in Jiangxi Province’s Green Tea Golden Triangle at approximately 500 metres above sea level, this Chunmee is cultivated from small-leaf tea varieties.',
-        'Traditional shaping gives the leaves a slender, tightly rolled form. In the cup, expect chestnut and soft soybean notes, a fresh, mellow palate, brisk clarity and a naturally sweet finish.',
-        'The tea has been Rainforest Alliance certified since 2008.',
+        'Originating from the northeastern highlands of Jiangxi Province, within China’s celebrated Green Tea Golden Triangle, this exceptional Chunmee is cultivated at elevations of approximately 500 meters above sea level using prized small-leaf tea cultivars.',
+        'Shaped in the traditional style, the leaves are slender, tightly rolled, and lustrous—gracefully arched like delicate eyebrows. In the cup, it reveals classic chestnut and soft soybean notes, delivering a fresh, rich, and mellow palate with a brisk clarity and a naturally sweet, lingering finish. The infusion glows with a vibrant, jade-green brilliance.',
+        'Nurtured by the Golden Triangle’s distinctive micro-climate and abundant rainfall, this refined green tea expresses a gentle, rounded sweetness that is both elegant and approachable. Its balanced profile makes it ideal for pure enjoyment, while also offering exceptional versatility for refined blends and modern interpretations.',
+        'Sustainably cultivated, this tea has been continuously Rainforest Alliance certified since 2008, reflecting a long-standing commitment to environmental stewardship and responsible farming.',
+        'Origin: Jiangxi Province, China. Elevation: approximately 500 meters. Cultivar: small-leaf green tea. Certification: Rainforest Alliance, since 2008.',
       ],
       ingredients: ['Purified Water', 'Chinese Green Tea Leaves', 'Ascorbic Acid'],
       netContents: '12 fl oz (355 mL)',
@@ -24,14 +26,16 @@ export const products = [
     price: SINGLE_CAN_PRICE, color: '#d9e2c9',
   },
   {
-    id: 'ceylon-black', name: 'Ceylon Black', subtitle: 'Grown in a rich tropical rainforest', origin: 'Lumbini Valley, Sri Lanka',
-    description: 'Estate Reserve low-grown Ceylon black tea from a single estate bordering Sri Lanka’s Sinharaja Rainforest. Hand-plucked and crafted in limited batches for a deep, elegant cup.',
+    id: 'ceylon-black', name: 'Ceylon Black', subtitle: 'Estate Reserve Ceylon Black Tea', origin: 'Estate bordering the Sinharaja Rainforest, Sri Lanka',
+    description: 'A single-origin, low-grown Estate Reserve Ceylon Black Tea from an award-winning estate bordering Sri Lanka’s ancient Sinharaja Rainforest.',
     details: {
       story: [
-        'This Estate Reserve Ceylon black tea comes from a single, low-grown estate bordering Sri Lanka’s Sinharaja Rainforest.',
-        'Hand-plucked and crafted in limited quantities, it reflects its rainforest surroundings with depth, elegance and a naturally refined character.',
+        'Harvested from a single, award-winning estate bordering Sri Lanka’s ancient Sinharaja Rainforest, this Estate Reserve Ceylon Black Tea represents the pinnacle of low-grown craftsmanship.',
+        'Cultivated in the southern lowlands and nurtured by oxygen-rich rainforest air, fertile valley soils, and pristine river waters, each leaf is carefully hand-plucked and crafted in limited quantities. The unique rainforest terroir imparts exceptional depth, elegance, and a naturally refined character to the cup.',
+        'This is a tea shaped by place, patience, and provenance—created where untouched nature and artisanal mastery converge. An exquisite expression of Sri Lanka’s most treasured tea-growing heritage, reserved for the true connoisseur.',
+        'Ingredients: 100% Organic, Single Origin Low-Grown Ceylon Black Tea. Origin: Estate bordering the Sinharaja Rainforest, Sri Lanka. Craft: Handcrafted in limited batches.',
       ],
-      ingredients: ['Purified Water', 'Lumbini Dust Organic Tea Leaves', 'Ascorbic Acid'],
+      ingredients: ['100% Organic, Single Origin Low-Grown Ceylon Black Tea'],
       netContents: '12 fl oz (355 mL)',
       caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
       nutritionHighlights: [
@@ -45,15 +49,17 @@ export const products = [
     price: SINGLE_CAN_PRICE, color: '#ead8c7',
   },
   {
-    id: 'da-hong-pao', name: 'Da Hong Pao', subtitle: 'A remarkable oolong', origin: 'Wuyi Mountains, China',
-    description: 'A traditional, heavily oxidized Wuyi rock oolong from the Wuyi Mountains of Fujian, China, with full-bodied depth, layered aroma and a lingering rock-rhyme character.',
+    id: 'da-hong-pao', name: 'Da Hong Pao', subtitle: 'Wuyi Rock Oolong', origin: 'Wuyi Mountains, Fujian Province, China',
+    description: 'A legendary, heavily oxidized Wuyi rock oolong from the mist-shrouded cliffs of China’s Wuyi Mountains, with a profound, full-bodied character.',
     details: {
       story: [
-        'Da Hong Pao, or “Big Red Robe,” is a Wuyi rock oolong from Fujian Province’s Wuyi Mountains, a tea-growing region with a history spanning more than 400 years.',
-        'Traditionally crafted and heavily oxidized, it offers a full-bodied cup with layered aroma and a lingering “Yan Yun,” or rock-rhyme, character shaped by the rocky mountain terroir.',
-        'This artisan-produced tea is made in limited quantities.',
+        'Known as Da Hong Pao, or “Big Red Robe,” this legendary oolong originates from the mist-shrouded cliffs of China’s Wuyi Mountains—one of the most revered tea terroirs in the world.',
+        'Crafted in the traditional Wuyi style and heavily oxidized, Da Hong Pao offers a profound, full-bodied character with remarkable depth and evolving layers of aroma and taste. First produced over 400 years ago, the original mother bushes grow directly from the rocky mountain faces, overlooking dramatic waterscapes and lush vegetation—an environment that gives rise to its distinctive “rock rhyme” (Yan Yun).',
+        'Celebrated as the most prestigious and rare of all Wuyi oolongs, Da Hong Pao has long been reserved for emperors, dignitaries, and ceremonial occasions. Compared to other oolongs, it is more vibrant and energizing, with a complexity and lingering elegance that far surpasses the ordinary.',
+        'This is not merely a tea, but a living heritage—an expression of mastery, history, and place.',
+        'Ingredients: 100% Da Hong Pao Oolong Tea. Origin: Wuyi Mountains, Fujian Province, China. Style: Traditional, heavily oxidized rock oolong. Craft: Artisan produced in limited quantities.',
       ],
-      ingredients: ['Purified Water', 'Da Hong Pao Tea Leaves', 'Ascorbic Acid'],
+      ingredients: ['100% Da Hong Pao Oolong Tea'],
       netContents: '12 fl oz (355 mL)',
       caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
       nutritionHighlights: [

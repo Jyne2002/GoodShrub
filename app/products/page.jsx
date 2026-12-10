@@ -10,7 +10,7 @@ export default function ProductsPage() {
         const productHref = product.assortment ? '/products/assortment-pack/buy/' : `/products/${product.id}/`;
         return <a className="product-card" key={product.id} href={productHref} style={{ '--product-color': product.color }} aria-label={`Explore ${product.name}`}>
           <div className="product-card-art">
-            <img src={product.assortment ? '/assets/brand/assortment-pack-product.svg' : `/assets/brand/${product.id}-can.png`} alt={product.assortment ? 'Six tea cans in the Assortment Pack' : `Good Shrub ${product.name} sparkling cold brew tea`} />
+            <img className={product.assortment ? undefined : 'product-card-shop-can'} src={product.assortment ? '/assets/brand/assortment-pack-product.svg' : `/assets/brand/${product.id}-shop-can.png`} alt={product.assortment ? 'Six tea cans in the Assortment Pack' : `Good Shrub ${product.name} sparkling cold brew tea`} />
           </div>
           <div className="product-card-copy">
             <p className="eyebrow">Sparkling cold brew tea</p>

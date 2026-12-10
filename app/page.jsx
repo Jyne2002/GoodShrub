@@ -83,7 +83,7 @@ export default function HomePage() {
             const teaHref = `/products/${tea.id}/`;
             return <a className="home-tea-card" key={tea.id} data-product-id={tea.id} href={teaHref} aria-label={`Explore ${tea.name}`} style={{ '--tea-color': tea.color }}>
               <div className="home-tea-art">
-                <img src={`/assets/brand/${tea.id}-can.png`} width="726" height="1369" alt={`Good Shrub ${tea.name} can`} loading="lazy" />
+                <img src={`/assets/brand/${tea.id}-shop-can.png`} width="265" height="509" alt={`Good Shrub ${tea.name} can`} loading="lazy" />
               </div>
               <span className="home-tea-origin">{tea.origin}</span>
               <div className="home-tea-copy">

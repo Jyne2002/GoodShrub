@@ -9,7 +9,7 @@ export default function ProductGallery({ product }) {
 
   return <div className="product-gallery">
     <div className="product-visual" style={{ '--product-color': product.color }}>
-      <img src={`/assets/brand/${product.id}-can.png`} alt={`Good Shrub ${product.name} sparkling iced tea can`} />
+      <img className="product-shop-can" src={`/assets/brand/${product.id}-shop-can.png`} alt={`Good Shrub ${product.name} sparkling iced tea can`} />
     </div>
   </div>;
 }
