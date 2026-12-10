@@ -80,7 +80,7 @@ export default function CartContents({ drawer = false }) {
     {!drawer && <div className="page-intro">
       <p className="eyebrow">A little something good</p>
       <h1>Your cart<span className="accent-dot">.</span></h1>
-      <p>Individual teas are $2.50 per can. The Assortment Pack includes six cans.</p>
+      <p>Individual teas are US$2.50 per can. The Assortment Pack includes six cans.</p>
     </div>}
     {cartError && <p className="cart-error" role="alert">{cartError}</p>}
     {cart === null ? <p>Loading your cart…</p> : items.length === 0 ? <div className={`empty-cart${drawer ? ' cart-drawer-empty' : ''}`}>
@@ -121,7 +121,7 @@ export default function CartContents({ drawer = false }) {
         <h2>Ready for good tea?</h2>
         <div className="cart-total"><span>Estimated total</span><strong>{formatPrice(total)}</strong></div>
         <p>Individual teas are sold by the can. Each Assortment Pack contains six cans. Contact us to confirm availability.</p>
-        <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Ask about your cart</a>
+        <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
         <a className="continue-link" href="/products/green-tea/">Continue exploring</a>
       </aside>}
     </div>}
@@ -134,7 +134,7 @@ export default function CartContents({ drawer = false }) {
     <footer className="cart-drawer-footer">
       <div className="cart-drawer-subtotal"><strong>Subtotal</strong><strong>{cart === null ? '—' : formatPrice(total)}</strong></div>
       {items.length > 0
-        ? <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Ask about your cart</a>
+        ? <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
         : <a className="button button-dark" href="/products/">Explore our teas</a>}
     </footer>
   </>;

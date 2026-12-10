@@ -25,7 +25,8 @@ export default async function ProductPage({ params }) {
         <p className="product-description">{product.description}</p>
         <div className="product-meta">
           <div><span>Origin</span><strong>{product.origin}</strong></div>
-          <div><span>Good to know</span><strong>Cold brewed &amp; sparkling</strong></div>
+          <div><span>Can size</span><strong>355 mL</strong></div>
+          <div><span>Caffeine</span><strong>Naturally occurring</strong></div>
         </div>
         <AddToCart product={product} />
         <p className="product-footnote">All fizz. No fuss. Just damn good tea.</p>

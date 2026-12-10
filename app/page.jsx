@@ -38,9 +38,9 @@ export default function HomePage() {
       <div className="home-hero-left-pattern" aria-hidden="true" />
       <div className="home-hero-copy">
         <h1 id="home-title"><img src="/assets/brand/simply-better-brews.png" width="455" height="362" alt="Simply Better Brews" fetchPriority="high" /></h1>
-        <p className="home-hero-description">Real tea leaves, carefully brewed and finished with fizz. Three distinct brews. One refreshingly different way to drink tea.</p>
-        <p className="home-hero-availability">Now available</p>
-        <a className="button button-dark" href="/products/">Shop now</a>
+        <p className="home-hero-description">Three distinct teas from China and Sri Lanka, cold brewed from real leaves and finished with fizz. No sugar. No sweeteners.</p>
+        <p className="home-hero-availability">Now taking orders on WhatsApp</p>
+        <a className="button button-dark" href="/products/">Explore the teas</a>
       </div>
       <div className="home-hero-products">
         <TimedImageCarousel className="home-hero-can" images={heroCanImages} />
@@ -75,10 +75,8 @@ export default function HomePage() {
       <section className="home-teas home-section" id="our-teas" aria-labelledby="teas-title">
         <div className="home-section-heading">
           <div>
-            <p className="eyebrow">Three leaves, three lovely brews</p>
             <h2 id="teas-title">Find your kind of fizz.</h2>
           </div>
-          <p>Distinctive teas from remarkable places, brewed low and slow for a bright, easy-drinking finish.</p>
         </div>
         <div className="home-tea-grid">
           {teas.map((tea) => {
@@ -185,10 +183,10 @@ export default function HomePage() {
       <div>
         <p className="eyebrow">Find good tea near you</p>
         <h2 id="where-to-buy-title">On the go.</h2>
-        <p>Retail stockists and online delivery partners will be listed once confirmed.</p>
+        <p>Would you like to see Good Shrub in your store? Get in touch and let us know.</p>
       </div>
       <div className="home-where-to-buy-actions">
-        <a className="button button-dark" href="/contact/">Contact us <span aria-hidden="true">→</span></a>
+        <a className="button button-dark" href="/contact/">Request it for your store <span aria-hidden="true">→</span></a>
         <a className="home-text-link" href="https://www.instagram.com/goodshrub/" target="_blank" rel="noopener noreferrer">Follow @goodshrub <span aria-hidden="true">↗</span></a>
       </div>
     </section>

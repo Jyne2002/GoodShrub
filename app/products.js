@@ -12,7 +12,12 @@ export const products = [
       ],
       ingredients: ['Purified Water', 'Chinese Green Tea Leaves', 'Ascorbic Acid'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine from tea.',
+      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      nutritionHighlights: [
+        { label: 'Calories', value: '0' },
+        { label: 'Sugar', value: '0 g' },
+        { label: 'Sweeteners', value: 'None' },
+      ],
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
@@ -28,7 +33,12 @@ export const products = [
       ],
       ingredients: ['Purified Water', 'Lumbini Dust Organic Tea Leaves', 'Ascorbic Acid'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine from tea.',
+      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      nutritionHighlights: [
+        { label: 'Calories', value: '0' },
+        { label: 'Sugar', value: '0 g' },
+        { label: 'Sweeteners', value: 'None' },
+      ],
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
@@ -45,7 +55,12 @@ export const products = [
       ],
       ingredients: ['Purified Water', 'Da Hong Pao Tea Leaves', 'Ascorbic Acid'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine from tea.',
+      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      nutritionHighlights: [
+        { label: 'Calories', value: '0' },
+        { label: 'Sugar', value: '0 g' },
+        { label: 'Sweeteners', value: 'None' },
+      ],
       brewing: ['Cold-brewed for one hour without heat. Enzyme-assisted extraction helps release flavour compounds at low temperatures for a smoother, less bitter cup.', 'Ascorbic acid (Vitamin C) is included to help preserve freshness.'],
       qualityHighlights: ['No sugar detected', 'No fat detected', 'Laboratory tested by SGS Lanka', 'Microbiological testing conducted'],
     },
@@ -98,10 +113,8 @@ export const loadCart = () => {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(migratedCart));
   return migratedCart;
 };
-export const formatPrice = (price) => new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
+export const formatPrice = (price) => `US$${new Intl.NumberFormat('en-US', {
   minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
   maximumFractionDigits: 2,
-}).format(price);
+}).format(price)}`;
 export const whatsappLink = (message = '') => `https://wa.me/${whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
