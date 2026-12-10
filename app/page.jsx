@@ -39,7 +39,7 @@ export default function HomePage() {
       <div className="home-hero-copy">
         <h1 id="home-title"><img src="/assets/brand/simply-better-brews.png" width="455" height="362" alt="Simply Better Brews" fetchPriority="high" /></h1>
         <p className="home-hero-description">Three distinct teas from China and Sri Lanka, cold brewed from real leaves and finished with fizz. No sugar. No sweeteners.</p>
-        <p className="home-hero-availability">Now taking orders on WhatsApp</p>
+        <p className="home-hero-availability">Now available</p>
         <a className="button button-dark" href="/products/">Explore the teas</a>
       </div>
       <div className="home-hero-products">

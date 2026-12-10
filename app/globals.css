@@ -1156,7 +1156,7 @@ body {
   .home-hero-copy h1 { margin-bottom: 10px; }
   .home-hero-copy h1 img { width: 72%; }
   .home-hero-description { margin-bottom: 12px; line-height: 1.45; }
-  .home-hero-availability { margin-bottom: 8px; font-size: 1rem; }
+  .home-hero-availability { margin-bottom: 8px; font-size: 1rem; text-align: center; }
   .home-hero-copy > .button { display: flex; width: fit-content; min-height: 48px; margin-inline: auto; padding: 12px 22px; }
   .home-hero-products { position: relative; inset: auto; width: calc(100% + 12%); height: clamp(260px, 70vw, 350px); min-height: 0; margin-inline: -6%; background: transparent; }
   .home-hero-can { top: 4%; height: 92%; max-width: 100%; clip-path: none; object-fit: contain; }
