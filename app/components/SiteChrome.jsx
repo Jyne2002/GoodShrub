@@ -4,7 +4,11 @@ import ProductMenu from './ProductMenu';
 
 const teaMenuItems = [
   { id: 'all-products', name: 'All products', href: '/products/' },
-  ...products.filter(({ assortment }) => !assortment).map(({ id, name }) => ({ id, name, href: `/products/${id}/` })),
+  {
+    id: 'individual-teas',
+    name: 'Individual teas',
+    items: products.filter(({ assortment }) => !assortment).map(({ id, name }) => ({ id, name, href: `/products/${id}/` })),
+  },
   { id: 'assortment-pack', name: 'Assortment pack', href: '/#assortment' },
 ];
 
@@ -13,8 +17,7 @@ export function Header() {
     <a className="brand" href="/" aria-label="Good Shrub home"><img src="/assets/brand/goodshrub-logo.png" width="403" height="48" alt="Good Shrub" /></a>
     <nav className="header-actions" aria-label="Main navigation">
       <ProductMenu items={teaMenuItems} />
-      <a className="nav-link" href="/#our-teas">Discover</a>
-      <a className="nav-link" href="/#our-story">Our story</a>
+      <a className="nav-link" href="/our-story/">Our story</a>
       <a className="nav-link" href="/#where-to-buy">Where to buy</a>
       <span className="nav-divider" aria-hidden="true" />
       <CartIconLink />

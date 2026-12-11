@@ -8,9 +8,9 @@ export default function ProductsPage() {
     <section className="product-grid" aria-label="All Good Shrub products">
       {products.map((product) => {
         const productHref = product.assortment ? '/products/assortment-pack/buy/' : `/products/${product.id}/`;
-        return <a className="product-card" key={product.id} href={productHref} style={{ '--product-color': product.color }} aria-label={`Explore ${product.name}`}>
-          <div className="product-card-art">
-            <img className={product.assortment ? undefined : 'product-card-shop-can'} src={product.assortment ? '/assets/brand/assortment-pack-product.svg' : `/assets/brand/${product.id}-shop-can.png`} alt={product.assortment ? 'Six tea cans in the Assortment Pack' : `Good Shrub ${product.name} sparkling cold brew tea`} />
+        return <a className="product-card" key={product.id} href={productHref} style={{ '--product-color': product.color }} aria-label={`Shop ${product.name}`}>
+          <div className={`product-card-art${product.assortment ? ' product-card-art-assortment' : ''}`}>
+            <img className={product.assortment ? 'assortment-pack-product-image' : 'product-card-shop-can'} src={product.assortment ? '/assets/brand/assortment-pack-photo.webp' : `/assets/brand/${product.id}-shop-can.png`} alt={product.assortment ? 'Good Shrub Assortment Pack box with six cans of Green Tea, Ceylon Black, and Da Hong Pao' : `Good Shrub ${product.name} sparkling cold brew tea`} />
           </div>
           <div className="product-card-copy">
             <p className="eyebrow">Sparkling cold brew tea</p>
@@ -19,7 +19,7 @@ export default function ProductsPage() {
             <p className="product-card-description">{product.description}</p>
             <div className="product-card-footer">
               <p>{formatPrice(product.price)} <span>per {product.assortment ? 'box' : 'can'}</span></p>
-              <span className="button button-light product-card-explore" aria-hidden="true">Explore</span>
+              <span className="button button-light product-card-explore" aria-hidden="true">Shop now</span>
             </div>
           </div>
         </a>;

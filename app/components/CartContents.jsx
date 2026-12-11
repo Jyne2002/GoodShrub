@@ -93,12 +93,12 @@ export default function CartContents({ drawer = false }) {
           const unit = getUnit(item);
           const productHref = getCartProductHref(item.product);
           const productImage = item.product.assortment
-            ? <img className="assortment-pack-product-image" src="/assets/brand/assortment-pack-product.svg" alt="Six tea cans in the Assortment Pack" />
+            ? <img className="assortment-pack-product-image" src="/assets/brand/assortment-pack-photo.webp" alt="Good Shrub Assortment Pack box with six cans of Green Tea, Ceylon Black, and Da Hong Pao" />
             : <img src={`/assets/brand/${item.product.id}-can.png`} alt={`${item.product.name} can`} />;
           const variantLabel = item.variant === 'box' ? ' Assortment Pack' : '';
 
           return <article className="cart-item" key={item.key}>
-            <a className="cart-image" style={{ '--product-color': item.product.color }} href={productHref}>{productImage}</a>
+            <a className={`cart-image${item.product.assortment ? ' cart-image-assortment' : ''}`} style={{ '--product-color': item.product.color }} href={productHref}>{productImage}</a>
             <div className="cart-item-info">
               {!drawer && <p className="eyebrow">{item.variant === 'box' ? 'Six-can box' : 'Individual can'}</p>}
               <h2><a href={productHref}>{item.product.name}</a></h2>

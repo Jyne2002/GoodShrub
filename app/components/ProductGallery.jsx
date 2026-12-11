@@ -1,10 +1,9 @@
+import SelectableAssortmentGallery from './SelectableAssortmentGallery';
+import { assortmentPackImages } from '../assortment-pack-images';
+
 export default function ProductGallery({ product }) {
   if (product.assortment) {
-    return <div className="product-gallery">
-      <div className="product-visual product-visual-assortment" style={{ '--product-color': product.color }}>
-        <img className="assortment-pack-product-image" src="/assets/brand/assortment-pack-product.svg" alt="Six tea cans: two Ceylon Black, two Green Tea, and two Da Hong Pao." />
-      </div>
-    </div>;
+    return <SelectableAssortmentGallery images={assortmentPackImages} productColor={product.color} />;
   }
 
   return <div className="product-gallery">

@@ -33,12 +33,26 @@ export default function ProductDetails({ product }) {
       {details.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     </div>
     <div className="product-details-card">
-      <h3>Ingredients &amp; product information</h3>
-      <dl className="product-details-list">
-        <div>
-          <dt>Ingredients</dt>
-          <dd>{details.ingredients.join(', ')}</dd>
+      <section className="product-ingredients" aria-labelledby={`ingredients-${product.id}`}>
+        <div className="product-ingredients-heading">
+          <div>
+            <p className="eyebrow">Inside the can</p>
+            <h3 id={`ingredients-${product.id}`}>The good stuff, inside.</h3>
+          </div>
+          <span className="product-ingredients-count" aria-hidden="true">
+            <strong>{String(details.ingredients.length).padStart(2, '0')}</strong>
+            <small>{details.ingredients.length === 1 ? 'ingredient' : 'ingredients'}</small>
+          </span>
         </div>
+        <ul className="product-ingredients-list">
+          {details.ingredients.map((ingredient, index) => <li key={`${ingredient}-${index}`}>
+            <span className="product-ingredient-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span>{ingredient}</span>
+          </li>)}
+        </ul>
+      </section>
+      <h3>Product information</h3>
+      <dl className="product-details-list">
         <div>
           <dt>Net contents</dt>
           <dd>{details.netContents}</dd>
