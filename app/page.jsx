@@ -39,7 +39,7 @@ export default function HomePage() {
           <p>We keep it simple. Quality tea, craft brewed in small batches. No artificial sweetness or pretentious blends, just clean, crisp refreshment. Our name is an ode to the tea shrub itself; sustainably grown, full of flavor and naturally good for you.</p>
           <p>We're the antidote to the overwhelming choice of soda alternatives cluttering the shelves. No lofty health claims, no empty promises: only tea that tastes as good as it should, blended by experts.</p>
         </div>
-        <p className="home-hero-tagline">All Fizz. No Fuss.<br />Just Damn Good Tea.</p>
+        <p className="home-hero-tagline"><span>All Fizz. No Fuss.</span><br /><span>Just Damn Good Tea.</span></p>
         <div className="home-hero-actions">
           <p className="home-hero-availability">Now available</p>
           <a className="button button-dark" href="/products/">Shop now</a>

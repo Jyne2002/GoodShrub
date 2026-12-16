@@ -191,3 +191,57 @@ test('shop pages fit mobile and desktop and pass accessibility checks', async ({
   await page.goto('/contact/');
   await page.screenshot({ path: 'test-results/contact-mobile.png', fullPage: true });
 });
+
+test('main headings and calls to action are centered on mobile while desktop headings remain left aligned', async ({ page }) => {
+  const pages = [
+    { path: '/', heading: '#home-title', topic: '.home-story-copy > .eyebrow', button: '.home-hero-actions .button' },
+    { path: '/products/green-tea/', heading: '.product-info h1', topic: '.product-info > .eyebrow', button: '.purchase .button' },
+    { path: '/our-story/', heading: '.story-why h1', topic: '.story-difference .story-section-subtitle', button: '.story-shop-all' },
+    { path: '/contact/', heading: '.contact-intro h1', topic: '.contact-intro > .eyebrow', button: '.contact-card form .button' },
+    { path: '/cart/', heading: '.page-intro h1', topic: '.page-intro > .eyebrow', button: '.empty-cart .button' },
+  ];
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const tagline = page.locator('.home-hero-tagline');
+    await expect(tagline).toHaveCSS('white-space', 'nowrap');
+    const fitsOnOneLine = await tagline.evaluate((element) => element.scrollWidth <= element.clientWidth);
+    expect(fitsOnOneLine, `homepage tagline at ${width}px`).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const { path, heading, topic, button } of pages) {
+    await page.goto(path);
+    await expect(page.locator(heading)).toHaveCSS('text-align', 'center');
+    await expect(page.locator(topic)).toHaveCSS('text-align', 'center');
+    const isCentered = await page.locator(button).evaluate((element) => {
+      const elementBounds = element.getBoundingClientRect();
+      const parentBounds = element.parentElement.getBoundingClientRect();
+      return Math.abs((elementBounds.left + elementBounds.right - parentBounds.left - parentBounds.right) / 2) < 1;
+    });
+    expect(isCentered, `${button} on ${path}`).toBe(true);
+  }
+
+  const navItems = [
+    page.locator('.header-actions > .product-menu'),
+    page.locator('.header-actions > .nav-link:nth-child(2)'),
+    page.locator('.header-actions > .nav-link:nth-child(3)'),
+  ];
+  await page.goto('/products/');
+  const navBounds = await Promise.all(navItems.map((item) => item.boundingBox()));
+  const navCenters = navBounds.map(({ x, width }) => x + width / 2);
+  expect(navCenters[1] - navCenters[0]).toBeCloseTo(navCenters[2] - navCenters[1], 0);
+  expect((await page.locator('.site-header').boundingBox()).height).toBeLessThan(120);
+  await page.locator('.product-menu > summary').click();
+  await expect(page.locator('.product-submenu > summary')).toHaveCSS('justify-content', 'space-between');
+  const dropdownFontSizes = await page.locator('.product-dropdown a, .product-submenu > summary')
+    .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fontSize));
+  expect(new Set(dropdownFontSizes).size).toBe(1);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const { path, heading } of pages) {
+    await page.goto(path);
+    await expect(page.locator(heading)).not.toHaveCSS('text-align', 'center');
+  }
+});
