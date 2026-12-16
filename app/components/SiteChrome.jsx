@@ -28,5 +28,19 @@ export function Header() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="footer-content"><div className="footer-copy"><p>A Product of Akbar Brothers (Pvt) Ltd</p><p>No. 334, T.B Jayah Mawatha, <br />Colombo 10, Sri Lanka</p><p>This product is sustainably grown <br />and responsibly made</p></div><span className="certification-badge"><img src="/assets/brand/footer-artwork.png" width="1861" height="74" alt="Rainforest Alliance Certified" /></span></div></footer>;
+  return <footer className="site-footer">
+    <div className="footer-content">
+      <div className="footer-copy">
+        <p>A Product of Akbar Brothers (Pvt) Ltd</p>
+        <p>No. 334, T.B Jayah Mawatha, <br />Colombo 10, Sri Lanka</p>
+        <p>This product is sustainably grown <br />and responsibly made</p>
+      </div>
+      <span className="certification-badge"><img src="/assets/brand/footer-artwork.png" width="1861" height="74" alt="Rainforest Alliance Certified" /></span>
+    </div>
+    <nav className="footer-policies" aria-label="Policies and terms">
+      <a className="footer-policy-button" href="/return-policy/">Return &amp; Refund Policy</a>
+      <a className="footer-policy-button" href="/privacy-policy/">Privacy Policy</a>
+      <a className="footer-policy-button" href="/terms-and-conditions/">Business Terms &amp; Conditions</a>
+    </nav>
+  </footer>;
 }
