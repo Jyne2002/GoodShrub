@@ -5,11 +5,17 @@ import { assortmentPackImages } from './assortment-pack-images';
 
 const teas = products.filter((product) => !product.assortment);
 const assortment = products.find((product) => product.id === 'assortment-pack');
+const heroCanBadges = {
+  'green-tea': 'Certified by Nature',
+  'ceylon-black': 'Award-Winning Ceylon Heritage',
+  'da-hong-pao': "The World's Most Expensive Tea",
+};
 const heroCanImages = teas.map(({ id, name }) => ({
   src: `/assets/brand/${id}-can.png`,
   width: 726,
   height: 1369,
   alt: `Good Shrub ${name} can`,
+  badge: heroCanBadges[id],
   fetchPriority: 'high',
 }));
 const storyImages = [
@@ -46,7 +52,7 @@ export default function HomePage() {
         </div>
       </div>
       <div className="home-hero-products">
-        <TimedImageCarousel className="home-hero-can" images={heroCanImages} />
+        <TimedImageCarousel className="home-hero-can" images={heroCanImages} blur />
       </div>
     </section>
 
