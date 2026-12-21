@@ -33,7 +33,7 @@ const sections = [
     id: 'pricing-currency',
     title: 'Pricing, Quotations & Currency',
     paragraphs: [
-      'Listed retail prices (such as US$2.50 per individual 355 mL can and US$14 per 6-can Assortment Pack) and indicative wholesale/FOB prices (such as FOB US$2.00 for Green Tea and Ceylon Black, and US$2.30 for Da Hong Pao) are quoted in U.S. Dollars (US$) unless otherwise specified in writing.',
+      'Listed retail prices (such as US$2.49 per individual 355 mL can, sold in a minimum quantity of 6 cans, and US$14.94 per 6-can Assortment Pack) and indicative wholesale/FOB prices (such as FOB US$2.00 for Green Tea and Ceylon Black, and US$2.30 for Da Hong Pao) are quoted in U.S. Dollars (US$) unless otherwise specified in writing.',
       'Prices are subject to change without prior notice. Applicable taxes, import duties, freight, insurance, and local delivery charges are confirmed separately prior to final order acceptance.',
     ],
   },

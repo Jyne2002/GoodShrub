@@ -50,7 +50,6 @@ const teaProfiles = [
     style: 'Traditional, slender, tightly rolled, and lustrous.',
     craft: 'From prized small-leaf tea cultivars.',
     tasting: 'Smooth chestnut flavour; fresh, rich, brisk, and sweet, with a lingering aftertaste.',
-    fob: 'US$2.00',
   },
   {
     id: 'da-hong-pao',
@@ -62,7 +61,6 @@ const teaProfiles = [
     style: 'Traditional, heavily oxidized rock oolong.',
     craft: 'Artisan produced in limited quantities.',
     tasting: 'Roasted and rich, with a clean finish and a gentle sparkle.',
-    fob: 'US$2.30',
   },
   {
     id: 'ceylon-black',
@@ -74,7 +72,6 @@ const teaProfiles = [
     style: 'Traditional, low-grown, and hand-plucked.',
     craft: 'Handcrafted in limited batches.',
     tasting: 'Bold and smooth, with layered complexity, strength, and a remarkable aroma.',
-    fob: 'US$2.00',
   },
 ];
 
@@ -98,6 +95,14 @@ const comparisonRows = [
   ['Market positioning', 'Premium and modern', 'Mid-range', 'Low to mid-range'],
 ];
 
+const storySections = [
+  { id: 'the-why', label: 'Our Story', detail: 'The Why?' },
+  { id: 'why-different', label: 'Why GoodShrub?', detail: 'Why We Are Different?' },
+  { id: 'our-craft', label: 'Benefits', detail: 'Why Drink GoodShrub?' },
+  { id: 'our-teas', label: 'Our Teas', detail: 'Green Tea, Da Hong Pao & Ceylon Black' },
+  { id: 'comparison', label: 'Compare Us', detail: 'How Do We Differ From Others?' },
+];
+
 export default function OurStoryPage() {
   return <main id="main" className="our-story-page">
     <section className="story-section story-why" id="the-why" aria-labelledby="story-why-title">
@@ -118,12 +123,24 @@ export default function OurStoryPage() {
       </div>
     </section>
 
-    <nav className="story-jump-links" aria-label="On this page">
-      <a href="#the-why"><span>Our Story</span><small>(The Why?)</small></a>
-      <a href="#why-different"><span>Why GoodShrub?</span><small>(Why We Are Different?)</small></a>
-      <a href="#our-craft"><span>Benefits</span><small>(Why Drink GoodShrub?)</small></a>
-      <a href="#comparison"><span>Compare Us</span><small>(How Do We Differ From Others?)</small></a>
-    </nav>
+    <section className="story-quick-nav-wrap" aria-labelledby="story-quick-nav-title">
+      <div className="policy-card story-quick-nav">
+        <div className="story-quick-nav-heading">
+          <p className="eyebrow">On this page</p>
+          <h2 id="story-quick-nav-title">Quick navigation</h2>
+        </div>
+        <nav aria-label="Our Story sections">
+          <ul className="policy-toc story-toc">
+            {storySections.map((section, index) => <li key={section.id}>
+              <a href={`#${section.id}`}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <span className="story-toc-label">{section.label} <small>({section.detail})</small></span>
+              </a>
+            </li>)}
+          </ul>
+        </nav>
+      </div>
+    </section>
 
     <section className="story-difference" id="why-different" aria-labelledby="story-difference-title">
       <div className="story-section-heading">
@@ -186,8 +203,6 @@ export default function OurStoryPage() {
               </dl>
               {tea.id === 'green-tea' && <p className="story-tea-certification">* Rainforest Alliance Certified Since 2008.</p>}
               <div className="story-tea-footer">
-                <span>FOB</span>
-                <strong>{tea.fob}</strong>
                 <a className="button button-dark" href={`/products/${tea.id}/`}>Shop {tea.name}</a>
               </div>
               <div className="story-nutrition">
@@ -206,12 +221,12 @@ export default function OurStoryPage() {
       <div className="story-section-heading">
         <h2 id="story-comparison-title">How Do We Differ From Others?</h2>
         <h3 className="story-section-subtitle">See The Difference</h3>
-        <p>Comparison and FOB prices shown as listed in the brochure.</p>
+        <p>Comparison shown as listed in the brochure.</p>
       </div>
-      <div className="story-comparison-grid" role="group" aria-label="Good Shrub, conventional iced tea and soft drink comparison">
+      <div className="story-comparison-grid" role="group" aria-label="Good Shrub, conventional cold brew tea and soft drink comparison">
         {[
-          { name: 'Good Shrub iced tea', label: 'Our tea', featured: true },
-          { name: 'Conventional iced teas', label: 'Common alternative' },
+          { name: 'Good Shrub cold brew tea', label: 'Our tea', featured: true },
+          { name: 'Conventional cold brew teas', label: 'Common alternative' },
           { name: 'Carbonated soft drinks', label: 'Common alternative' },
         ].map((brand, brandIndex) => <article className={`story-compare-card${brand.featured ? ' is-featured' : ''}`} key={brand.name}>
           <header className="story-compare-card-heading">
@@ -225,10 +240,6 @@ export default function OurStoryPage() {
             </div>)}
           </dl>
         </article>)}
-      </div>
-      <div className="story-fob-prices" role="group" aria-label="FOB prices">
-        <span className="story-fob-label">FOB</span>
-        {teaProfiles.map((tea) => <p key={tea.id}><span>{tea.name}</span><strong>{tea.fob}</strong></p>)}
       </div>
       <a className="button button-dark story-shop-all" href="/products/">Explore all teas</a>
     </section>

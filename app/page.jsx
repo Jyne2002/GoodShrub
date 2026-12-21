@@ -6,9 +6,9 @@ import { assortmentPackImages } from './assortment-pack-images';
 const teas = products.filter((product) => !product.assortment);
 const assortment = products.find((product) => product.id === 'assortment-pack');
 const heroCanBadges = {
-  'green-tea': 'Certified by Nature',
-  'ceylon-black': 'Award-Winning Ceylon Heritage',
-  'da-hong-pao': "The World's Most Expensive Tea",
+  'green-tea': 'Certified by Nature. Crafted for Purity...',
+  'ceylon-black': 'Born in the Rainforest. Crafted from Award-Winning Ceylon Tea - Lumbini Tea Valley...',
+  'da-hong-pao': "A Tea So Precious, World's Most Expensive Tea, Not Measured in Kilos...",
 };
 const heroCanImages = teas.map(({ id, name }) => ({
   src: `/assets/brand/${id}-can.png`,
@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
       </div>
       <div className="home-hero-products">
-        <TimedImageCarousel className="home-hero-can" images={heroCanImages} blur />
+        <TimedImageCarousel className="home-hero-can" images={heroCanImages} blur interval={3500} />
       </div>
     </section>
 

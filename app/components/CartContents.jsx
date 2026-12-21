@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { products, whatsappLink, formatPrice, CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart } from '../products';
+import { products, whatsappLink, formatPrice, SINGLE_CAN_PRICE, MIN_SINGLE_CAN_QUANTITY, SINGLE_CAN_STEP, CART_STORAGE_KEY, CART_UPDATED_EVENT, cartQuantity, loadCart } from '../products';
 
 function getCartItems(cart) {
   return products.flatMap((product) => {
@@ -80,7 +80,7 @@ export default function CartContents({ drawer = false }) {
     {!drawer && <div className="page-intro">
       <p className="eyebrow">A little something good</p>
       <h1>Your cart<span className="accent-dot">.</span></h1>
-      <p>Individual teas are US$2.50 per can. The Assortment Pack includes six cans.</p>
+      <p>Individual teas are {formatPrice(SINGLE_CAN_PRICE)} per can (minimum order of {MIN_SINGLE_CAN_QUANTITY} cans, {formatPrice(SINGLE_CAN_PRICE * MIN_SINGLE_CAN_QUANTITY)} per 6 cans). The Assortment Pack includes six cans.</p>
     </div>}
     {cartError && <p className="cart-error" role="alert">{cartError}</p>}
     {cart === null ? <p>Loading your cart…</p> : items.length === 0 ? <div className={`empty-cart${drawer ? ' cart-drawer-empty' : ''}`}>
@@ -97,6 +97,9 @@ export default function CartContents({ drawer = false }) {
             : <img src={`/assets/brand/${item.product.id}-can.png`} alt={`${item.product.name} can`} />;
           const variantLabel = item.variant === 'box' ? ' Assortment Pack' : '';
 
+          const step = item.product.assortment ? 1 : SINGLE_CAN_STEP;
+          const minQuantity = item.product.assortment ? 1 : MIN_SINGLE_CAN_QUANTITY;
+
           return <article className="cart-item" key={item.key}>
             <a className={`cart-image${item.product.assortment ? ' cart-image-assortment' : ''}`} style={{ '--product-color': item.product.color }} href={productHref}>{productImage}</a>
             <div className="cart-item-info">
@@ -106,9 +109,9 @@ export default function CartContents({ drawer = false }) {
               <p className="cart-price">{formatPrice(item.price)} per {unit}</p>
               <div className="cart-item-actions">
                 <div className="quantity-control">
-                  <button type="button" aria-label={`Decrease ${item.product.name}${variantLabel} quantity`} disabled={item.quantity <= 1} onClick={() => update(item.key, item.quantity - 1)}>−</button>
+                  <button type="button" aria-label={`Decrease ${item.product.name}${variantLabel} quantity`} disabled={item.quantity <= minQuantity} onClick={() => update(item.key, Math.max(minQuantity, item.quantity - step))}>−</button>
                   <span aria-label={`${unit === 'can' ? 'Cans' : 'Boxes'}: ${item.quantity}`}>{item.quantity}</span>
-                  <button type="button" aria-label={`Increase ${item.product.name}${variantLabel} quantity`} onClick={() => update(item.key, item.quantity + 1)}>+</button>
+                  <button type="button" aria-label={`Increase ${item.product.name}${variantLabel} quantity`} onClick={() => update(item.key, item.quantity + step)}>+</button>
                 </div>
                 <button className="text-button" type="button" aria-label={`Remove ${item.product.name}${variantLabel}`} onClick={() => update(item.key, 0)}>Remove</button>
               </div>
@@ -120,7 +123,7 @@ export default function CartContents({ drawer = false }) {
         <p className="eyebrow">Your selection</p>
         <h2>Ready for good tea?</h2>
         <div className="cart-total"><span>Estimated total</span><strong>{formatPrice(total)}</strong></div>
-        <p>Individual teas are sold by the can. Each Assortment Pack contains six cans. Contact us to confirm availability.</p>
+        <p>Individual teas are sold in a minimum quantity of {MIN_SINGLE_CAN_QUANTITY} cans ({SINGLE_CAN_STEP} cans per step). Each Assortment Pack contains six cans. Contact us to confirm availability.</p>
         <a className="button button-dark" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
         <a className="continue-link" href="/products/green-tea/">Continue exploring</a>
       </aside>}

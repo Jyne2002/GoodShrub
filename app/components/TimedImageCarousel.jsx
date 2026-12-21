@@ -57,10 +57,7 @@ export default function TimedImageCarousel({ images, className, slide = false, p
         style={blur ? undefined : { opacity: isVisible ? 1 : 0 }}
       />;
     })}
-    {activeBadge && <p key={index} className="home-hero-can-badge">
-      <span aria-hidden="true">✳</span>
-      <span>{activeBadge}</span>
-    </p>}
+    {activeBadge && <p key={index} className="home-hero-can-caption">{activeBadge}</p>}
     {progress && <span key={index} className="home-story-progress" aria-hidden="true">
       <span className="home-story-progress-fill" style={{ animationDuration: `${interval}ms` }} />
     </span>}

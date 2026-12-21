@@ -1,9 +1,11 @@
-export const SINGLE_CAN_PRICE = 2.5;
+export const SINGLE_CAN_PRICE = 2.49;
+export const MIN_SINGLE_CAN_QUANTITY = 6;
+export const SINGLE_CAN_STEP = 6;
 
 export const products = [
   {
     id: 'green-tea', name: 'Green Tea', subtitle: 'Golden Triangle Selection', origin: 'Jiangxi Province, China',
-    description: 'An exceptional Chunmee from China’s celebrated Green Tea Golden Triangle, shaped in the traditional style and grown at approximately 500 metres above sea level.',
+    description: 'Certified by Nature. Crafted for Purity.',
     details: {
       story: [
         'Originating from the northeastern highlands of Jiangxi Province, within China’s celebrated Green Tea Golden Triangle, this exceptional Chunmee is cultivated at elevations of approximately 500 meters above sea level using prized small-leaf tea cultivars.',
@@ -27,7 +29,7 @@ export const products = [
   },
   {
     id: 'ceylon-black', name: 'Ceylon Black', subtitle: 'Estate Reserve Ceylon Black Tea', origin: 'Estate bordering the Sinharaja Rainforest, Sri Lanka',
-    description: 'A single-origin, low-grown Estate Reserve Ceylon Black Tea from an award-winning estate bordering Sri Lanka’s ancient Sinharaja Rainforest.',
+    description: 'Born in the Rainforest. Crafted from Award-Winning Ceylon Tea - Lumbini Tea Valley.',
     details: {
       story: [
         'Harvested from a single, award-winning estate bordering Sri Lanka’s ancient Sinharaja Rainforest, this Estate Reserve Ceylon Black Tea represents the pinnacle of low-grown craftsmanship.',
@@ -50,7 +52,7 @@ export const products = [
   },
   {
     id: 'da-hong-pao', name: 'Da Hong Pao', subtitle: 'Wuyi Rock Oolong', origin: 'Wuyi Mountains, Fujian Province, China',
-    description: 'A legendary, heavily oxidized Wuyi rock oolong from the mist-shrouded cliffs of China’s Wuyi Mountains, with a profound, full-bodied character.',
+    description: 'A Tea So Precious, World’s Most Expensive Tea, Not Measured in Kilos.',
     details: {
       story: [
         'Known as Da Hong Pao, or “Big Red Robe,” this legendary oolong originates from the mist-shrouded cliffs of China’s Wuyi Mountains—one of the most revered tea terroirs in the world.',
@@ -80,7 +82,7 @@ export const products = [
       { id: 'ceylon-black', quantity: 2 },
       { id: 'da-hong-pao', quantity: 2 },
     ],
-    price: 14, color: '#e4eadf',
+    price: 14.94, color: '#e4eadf',
   },
 ];
 
