@@ -226,7 +226,7 @@ export default function OurStoryPage() {
       <div className="story-comparison-grid" role="group" aria-label="Good Shrub, conventional cold brew tea and soft drink comparison">
         {[
           { name: 'Good Shrub cold brew tea', label: 'Our tea', featured: true },
-          { name: 'Conventional cold brew teas', label: 'Common alternative' },
+          { name: 'Conventional Iced Teas', label: 'Common alternative' },
           { name: 'Carbonated soft drinks', label: 'Common alternative' },
         ].map((brand, brandIndex) => <article className={`story-compare-card${brand.featured ? ' is-featured' : ''}`} key={brand.name}>
           <header className="story-compare-card-heading">
