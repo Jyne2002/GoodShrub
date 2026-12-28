@@ -157,6 +157,10 @@ export default function HomePage() {
           <summary>Which teas can I try?</summary>
           <p>Choose from Green Tea, Ceylon Black and Da Hong Pao, or explore all three in the Assortment Pack.</p>
         </details>
+        <details>
+          <summary>Do your teas contain sugar or sweeteners?</summary>
+          <p>Each tea has 0 g sugar and no sweeteners.</p>
+        </details>
       </div>
     </section>
 

@@ -29,18 +29,35 @@ export function Header() {
 
 export function Footer() {
   return <footer className="site-footer">
-    <div className="footer-content">
-      <div className="footer-copy">
-        <p>A Product of Akbar Brothers (Pvt) Ltd</p>
-        <p>No. 334, T.B Jayah Mawatha, <br />Colombo 10, Sri Lanka</p>
-        <p>This product is sustainably grown <br />and responsibly made</p>
+    <div className="footer-main">
+      <div className="footer-brand-links">
+        <a className="footer-brand" href="/" aria-label="Good Shrub home">
+          <img src="/assets/brand/goodshrub-logo.png" width="403" height="48" alt="Good Shrub" />
+        </a>
+        <nav className="footer-links" aria-label="Policies and terms">
+          <a href="/return-policy/">Return &amp; Refund Policy</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-and-conditions/">Business Terms &amp; Conditions</a>
+        </nav>
       </div>
-      <span className="certification-badge"><img src="/assets/brand/footer-artwork.png" width="1861" height="74" alt="Rainforest Alliance Certified" /></span>
+      <nav className="footer-social-links" aria-label="Social media">
+        <a href="https://www.instagram.com/goodshrub/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="/assets/brand/instagram.png" alt="" />
+        </a>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <img src="/assets/brand/whatsapp.png" alt="" />
+        </a>
+      </nav>
     </div>
-    <nav className="footer-policies" aria-label="Policies and terms">
-      <a className="footer-policy-button" href="/return-policy/">Return &amp; Refund Policy</a>
-      <a className="footer-policy-button" href="/privacy-policy/">Privacy Policy</a>
-      <a className="footer-policy-button" href="/terms-and-conditions/">Business Terms &amp; Conditions</a>
-    </nav>
+    <div className="footer-bottom">
+      <div className="footer-copy">
+        <div className="footer-copy-text">
+          <p>A Product of Akbar Brothers (Pvt) Ltd</p>
+          <p>No. 334, T.B Jayah Mawatha, <br />Colombo 10, Sri Lanka</p>
+          <p>This product is sustainably grown <br />and responsibly made</p>
+        </div>
+        <span className="certification-badge"><img src="/assets/brand/footer-artwork.png" width="1861" height="74" alt="Rainforest Alliance Certified" /></span>
+      </div>
+    </div>
   </footer>;
 }
