@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { products } from '../../../products';
 import AddToCart from '../../../components/AddToCart';
 import ProductGallery from '../../../components/ProductGallery';
+import ProductDetails from '../../../components/ProductDetails';
 
 export default function AssortmentPackPurchasePage() {
   const product = products.find((item) => item.id === 'assortment-pack');
@@ -23,5 +24,6 @@ export default function AssortmentPackPurchasePage() {
         <p className="product-footnote">All fizz. No fuss. Just damn good tea.</p>
       </div>
     </div>
+    <ProductDetails product={product} />
   </main>;
 }

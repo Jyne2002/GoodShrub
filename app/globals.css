@@ -1075,7 +1075,7 @@ body {
 .home-hero-can[data-carousel-slot="center"] { z-index: 3; opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
 .home-hero-can[data-carousel-slot="left"] { z-index: 2; opacity: .78; filter: blur(4px); transform: translate(calc(-50% - 58%), -50%) scale(.76); }
 .home-hero-can[data-carousel-slot="right"] { z-index: 1; opacity: .78; filter: blur(4px); transform: translate(calc(-50% + 58%), -50%) scale(.76); }
-.home-hero-can-caption { position: absolute; z-index: 4; top: max(calc(46% + var(--hero-can-h) / 2 + 16px), 81.5%); left: 50%; width: min(86%, 460px); margin: 0; color: #2a3e30; font-size: clamp(.86rem, 1.05vw, .98rem); font-style: italic; font-weight: 400; font-synthesis: style; line-height: 1.45; text-align: center; text-wrap: balance; transform: translateX(-50%); pointer-events: none; animation: home-hero-caption-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.home-hero-can-caption { position: absolute; z-index: 4; top: max(calc(46% + var(--hero-can-h) / 2 + 16px), 81.5%); left: 50%; width: min(86%, 460px); margin: 0; color: #2a3e30; font-size: clamp(.86rem, 1.05vw, .98rem); font-style: italic; font-weight: 600; font-synthesis: style; line-height: 1.45; text-align: center; text-wrap: balance; transform: translateX(-50%); pointer-events: none; animation: home-hero-caption-in .45s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes home-hero-caption-in {
   from { opacity: 0; transform: translate(-50%, 6px); }
   to { opacity: 1; transform: translate(-50%, 0); }
@@ -1303,6 +1303,7 @@ body {
 .story-craft-promises li { display: flex; min-height: 48px; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgb(52 75 59 / 12%); border-radius: 7px; color: #344b3b; background: rgb(255 255 255 / 62%); font-size: .76rem; font-weight: 600; }
 .story-craft-promises li span { color: #718764; font-size: 1.25rem; }
 .story-teas { padding-top: clamp(38px, 4.5vw, 60px); padding-bottom: clamp(34px, 4vw, 54px); background: transparent; }
+.story-caffeine-note { margin: 18px 0 0; color: #59665a; font-size: .8rem; line-height: 1.6; text-align: center; }
 .story-tea-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: stretch; }
 .story-tea-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 12px 34px rgb(34 54 38 / 8%); scroll-margin-top: calc(var(--header-height) + 12px); transition: transform .3s ease, box-shadow .3s ease; }
 .story-tea-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgb(34 54 38 / 13%); }

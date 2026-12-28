@@ -26,7 +26,7 @@ export default async function ProductPage({ params }) {
         <div className="product-meta">
           <div><span>Origin</span><strong>{product.origin}</strong></div>
           <div><span>Can size</span><strong>355 mL</strong></div>
-          <div><span>Caffeine</span><strong>Naturally occurring</strong></div>
+          <div><span>Caffeine in dry tea leaves</span><strong>{product.details.caffeine.dryLeafPercent}</strong></div>
         </div>
         <AddToCart product={product} />
         <p className="product-footnote">All fizz. No fuss. Just damn good tea.</p>

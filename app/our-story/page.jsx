@@ -200,6 +200,7 @@ export default function OurStoryPage() {
                 <div><dt>Style</dt><dd>{tea.style}</dd></div>
                 <div><dt>Craft</dt><dd>{tea.craft}</dd></div>
                 <div><dt>Tea Tasting Notes</dt><dd>{tea.tasting}</dd></div>
+                <div><dt>Caffeine in dry tea leaves</dt><dd>{product?.details.caffeine.dryLeafPercent}</dd></div>
               </dl>
               {tea.id === 'green-tea' && <p className="story-tea-certification">* Rainforest Alliance Certified Since 2008.</p>}
               <div className="story-tea-footer">
@@ -215,6 +216,7 @@ export default function OurStoryPage() {
           </article>;
         })}
       </div>
+      <p className="story-caffeine-note">The caffeine content in the finished sparkling cold-brew beverage will be considerably lower.</p>
     </section>
 
     <section className="story-section story-comparison" id="comparison" aria-labelledby="story-comparison-title">

@@ -1,6 +1,7 @@
 export const SINGLE_CAN_PRICE = 2.49;
 export const MIN_SINGLE_CAN_QUANTITY = 6;
 export const SINGLE_CAN_STEP = 6;
+export const DRY_LEAF_CAFFEINE_NOTE = 'The caffeine content in the finished sparkling cold-brew beverage will be considerably lower.';
 
 export const products = [
   {
@@ -16,7 +17,7 @@ export const products = [
       ],
       ingredients: ['Purified Water', 'Chinese Green Tea Leaves', 'Ascorbic Acid'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      caffeine: { dryLeafPercent: '2.8%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
         { label: 'Calories', value: '0' },
         { label: 'Sugar', value: '0 g' },
@@ -39,7 +40,7 @@ export const products = [
       ],
       ingredients: ['100% Organic, Single Origin Low-Grown Ceylon Black Tea'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      caffeine: { dryLeafPercent: '3.8%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
         { label: 'Calories', value: '0' },
         { label: 'Sugar', value: '0 g' },
@@ -63,7 +64,7 @@ export const products = [
       ],
       ingredients: ['100% Da Hong Pao Oolong Tea'],
       netContents: '12 fl oz (355 mL)',
-      caffeine: 'Contains naturally occurring caffeine. The amount in mg per can is not provided.',
+      caffeine: { dryLeafPercent: '2.5%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
         { label: 'Calories', value: '0' },
         { label: 'Sugar', value: '0 g' },

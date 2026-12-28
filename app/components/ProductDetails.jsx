@@ -20,6 +20,17 @@ export default function ProductDetails({ product }) {
           })}
         </dl>
         <p>Visit each tea’s product page for its ingredients and product information.</p>
+        <h3>Caffeine content in dry tea leaves</h3>
+        <dl className="product-details-list">
+          {product.assortment.map(({ id }) => {
+            const tea = products.find((item) => item.id === id);
+            return tea && <div key={id}>
+              <dt>{tea.name}</dt>
+              <dd>{tea.details.caffeine.dryLeafPercent}</dd>
+            </div>;
+          })}
+        </dl>
+        <p>{products.find((item) => item.id === product.assortment[0]?.id)?.details.caffeine.note}</p>
       </div>
     </section>;
   }
@@ -58,10 +69,11 @@ export default function ProductDetails({ product }) {
           <dd>{details.netContents}</dd>
         </div>
         <div>
-          <dt>Caffeine</dt>
-          <dd>{details.caffeine}</dd>
+          <dt>Caffeine content in dry tea leaves</dt>
+          <dd>{details.caffeine.dryLeafPercent}</dd>
         </div>
       </dl>
+      <p>{details.caffeine.note}</p>
       <section className="nutrition-panel" aria-labelledby={`nutrition-${product.id}`}>
         <h3 id={`nutrition-${product.id}`}>Nutrition highlights <span>per 355 mL can</span></h3>
         <dl>

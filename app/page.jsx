@@ -1,4 +1,4 @@
-import { products, formatPrice, SINGLE_CAN_PRICE, whatsappLink } from './products';
+import { products, formatPrice, SINGLE_CAN_PRICE, DRY_LEAF_CAFFEINE_NOTE, whatsappLink } from './products';
 import CountdownZero from './components/CountdownZero';
 import TimedImageCarousel from './components/TimedImageCarousel';
 import { assortmentPackImages } from './assortment-pack-images';
@@ -160,6 +160,10 @@ export default function HomePage() {
         <details>
           <summary>Do your teas contain sugar or sweeteners?</summary>
           <p>Each tea has 0 g sugar and no sweeteners.</p>
+        </details>
+        <details>
+          <summary>How much caffeine is in each tea?</summary>
+          <p>In dry tea leaves: Da Hong Pao 2.5%, Green Tea 2.8%, and Ceylon Black Tea 3.8%. {DRY_LEAF_CAFFEINE_NOTE}</p>
         </details>
       </div>
     </section>
