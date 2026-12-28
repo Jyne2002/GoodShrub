@@ -75,7 +75,7 @@ export default function ProductDetails({ product }) {
       </dl>
       <p>{details.caffeine.note}</p>
       <section className="nutrition-panel" aria-labelledby={`nutrition-${product.id}`}>
-        <h3 id={`nutrition-${product.id}`}>Nutrition highlights <span>per 355 mL can</span></h3>
+        <h3 id={`nutrition-${product.id}`}>Nutrition highlights <span>per 12 fl oz can</span></h3>
         <dl>
           {details.nutritionHighlights.map(({ label, value }) => <div key={label}>
             <dt>{label}</dt>

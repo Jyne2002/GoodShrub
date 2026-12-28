@@ -25,7 +25,7 @@ export default async function ProductPage({ params }) {
         <p className="product-description">{product.description}</p>
         <div className="product-meta">
           <div><span>Origin</span><strong>{product.origin}</strong></div>
-          <div><span>Can size</span><strong>355 mL</strong></div>
+          <div><span>Can size</span><strong>12 fl oz</strong></div>
           <div>
             <span>Caffeine in dry tea leaves</span>
             <strong>{product.details.caffeine.dryLeafPercent}</strong>
