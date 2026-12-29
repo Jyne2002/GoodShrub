@@ -15,7 +15,7 @@ export const products = [
         'Sustainably cultivated, this tea has been continuously Rainforest Alliance certified since 2008, reflecting a long-standing commitment to environmental stewardship and responsible farming.',
         'Origin: Jiangxi Province, China. Elevation: approximately 500 meters. Cultivar: small-leaf green tea. Certification: Rainforest Alliance, since 2008.',
       ],
-      ingredients: ['Purified Water', 'Chinese Green Tea Leaves (Rainforest Alliance certified)', 'Ascorbic Acid (Vitamin C)'],
+      ingredients: ['Carbonated Water', 'Chinese Green Tea Leaves (Rainforest Alliance certified)', 'Ascorbic Acid (Vitamin C)'],
       netContents: '12 fl oz',
       caffeine: { dryLeafPercent: '2.8%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
@@ -38,7 +38,7 @@ export const products = [
         'This is a tea shaped by place, patience, and provenance—created where untouched nature and artisanal mastery converge. An exquisite expression of Sri Lanka’s most treasured tea-growing heritage, reserved for the true connoisseur.',
         'Ingredients: 100% Organic, Single Origin Low-Grown Ceylon Black Tea. Origin: Estate bordering the Sinharaja Rainforest, Sri Lanka. Craft: Handcrafted in limited batches.',
       ],
-      ingredients: ['Purified Water', '100% Organic, Single Origin Low-Grown Ceylon Black Tea', 'Ascorbic Acid (Vitamin C)'],
+      ingredients: ['Carbonated Water', '100% Organic, Single Origin Low-Grown Ceylon Black Tea', 'Ascorbic Acid (Vitamin C)'],
       netContents: '12 fl oz',
       caffeine: { dryLeafPercent: '3.8%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
@@ -62,7 +62,7 @@ export const products = [
         'This is not merely a tea, but a living heritage—an expression of mastery, history, and place.',
         'Ingredients: 100% Da Hong Pao Oolong Tea. Origin: Wuyi Mountains, Fujian Province, China. Style: Traditional, heavily oxidized rock oolong. Craft: Artisan produced in limited quantities.',
       ],
-      ingredients: ['Purified Water', '100% Da Hong Pao (Oolong Tea)', 'Ascorbic Acid (Vitamin C)'],
+      ingredients: ['Carbonated Water', '100% Da Hong Pao (Oolong Tea)', 'Ascorbic Acid (Vitamin C)'],
       netContents: '12 fl oz',
       caffeine: { dryLeafPercent: '2.5%', note: DRY_LEAF_CAFFEINE_NOTE },
       nutritionHighlights: [
